@@ -1,4 +1,5 @@
 import { MotionEffects } from "@/components/effects/MotionEffects";
+import { ScrollCursor } from "@/components/effects/ScrollCursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
@@ -29,6 +30,7 @@ export default function Home() {
       </a>
       <Navbar />
       <MotionEffects />
+      <ScrollCursor />
       <main>
         <Hero />
         <SelectedWork />

@@ -1046,6 +1046,102 @@
     }
   }
 
+  /* ---------- Scroll cursor (ScrollCursor) ---------- */
+  .cursor {
+    --cursor-color: var(--accent);
+    --cursor-ink: var(--basalt);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    pointer-events: none;
+    opacity: 0;
+    color: var(--cursor-color);
+    transition: opacity 0.3s;
+  }
+  .cursor.is-on {
+    opacity: 1;
+  }
+  .cursor.on-accent {
+    --cursor-color: var(--basalt);
+    --cursor-ink: var(--accent);
+  }
+  .cursor-ring {
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    transition:
+      transform 0.35s var(--ease),
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .cursor[data-state="link"] .cursor-ring {
+    transform: scale(1.55);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .cursor[data-state="view"] .cursor-ring {
+    transform: scale(2.3);
+    background: currentColor;
+  }
+  .cursor[data-state="scroll"] .cursor-ring {
+    transition:
+      transform 0.12s linear,
+      background 0.3s;
+  }
+  .cursor-arc,
+  .cursor-arrow,
+  .cursor-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      transform 0.35s var(--ease);
+  }
+  .cursor-arc {
+    margin: -26px 0 0 -26px;
+    transform: rotate(-90deg) scale(0.8);
+  }
+  .cursor-arc circle {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .cursor-arrow {
+    margin: -6px 0 0 -6px;
+  }
+  .cursor[data-dir="up"] .cursor-arrow {
+    transform: rotate(180deg);
+  }
+  .cursor[data-state="scroll"] .cursor-arc {
+    opacity: 1;
+    transform: rotate(-90deg) scale(1);
+  }
+  .cursor[data-state="scroll"] .cursor-arrow {
+    opacity: 1;
+  }
+  .cursor-label {
+    translate: -50% -50%;
+    font: 600 12px/1 var(--font-body);
+    letter-spacing: 0.04em;
+    color: var(--cursor-ink);
+    transform: scale(0.6);
+  }
+  .cursor[data-state="view"] .cursor-label {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .cursor {
+      display: none;
+    }
+  }
+
   /* ---------- Magnetic actions (MotionEffects sets `translate`) ---------- */
   [data-magnetic] {
     transition: translate 0.6s var(--ease);

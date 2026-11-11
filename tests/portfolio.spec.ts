@@ -178,3 +178,18 @@ test("pinned deck cards recede as the next card covers them", async ({ page, isM
     .poll(() => page.locator(".deck-card").first().evaluate((el) => Number(el.style.getPropertyValue("--recede") || 0)))
     .toBeGreaterThan(0.8);
 });
+
+test("cursor ring follows the mouse and turns into a scroll indicator", async ({ page, isMobile }) => {
+  const cursor = page.locator(".cursor");
+  if (isMobile) {
+    await expect(cursor).toBeHidden();
+    return;
+  }
+  await page.mouse.move(400, 400);
+  await expect(cursor).toHaveClass(/is-on/);
+  await page.mouse.wheel(0, 600);
+  await expect(cursor).toHaveAttribute("data-state", "scroll");
+  await expect(cursor).toHaveAttribute("data-dir", "down");
+  // Back to its resting form once scrolling stops.
+  await expect(cursor).not.toHaveAttribute("data-state", "scroll", { timeout: 3000 });
+});
