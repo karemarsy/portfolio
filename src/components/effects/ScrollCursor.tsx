@@ -8,13 +8,12 @@ const SCROLL_HOLD = 450;
 /** Circumference of the progress ring (r = 30). */
 const ARC = 2 * Math.PI * 30;
 
-type State = "idle" | "link" | "view" | "scroll";
+type State = "idle" | "link" | "scroll";
 
 /**
  * A ring that follows the mouse alongside the normal cursor. While the page scrolls it becomes a
  * scroll indicator: a disc with a mouse icon whose wheel rolls in the scroll direction, inside a
- * ring that shows how far down the page you are. It grows over links and buttons and reads
- * "View" over project screenshots.
+ * ring that shows how far down the page you are. It grows over links and buttons.
  * Mouse and trackpad only; off when reduced motion is requested.
  */
 export function ScrollCursor() {
@@ -88,11 +87,7 @@ export function ScrollCursor() {
     const onOver = (e: PointerEvent) => {
       const target = e.target instanceof Element ? e.target : null;
       if (!target) return;
-      hover = target.closest(".case-frame, .case-visual")
-        ? "view"
-        : target.closest("a, button, [role='button'], label")
-          ? "link"
-          : "idle";
+      hover = target.closest("a, button, [role='button'], label") ? "link" : "idle";
       // Orange surfaces get a dark ring so it stays visible.
       root.classList.toggle("on-accent", Boolean(target.closest(".bg-accent, .slab-accent, .btn:not(.btn-ghost)")));
       wake();
@@ -137,12 +132,6 @@ export function ScrollCursor() {
         <rect x="1.5" y="1.5" width="17" height="25" rx="8.5" stroke="currentColor" strokeWidth="1.8" />
         <line className="wheel" x1="10" y1="7" x2="10" y2="11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="cursor-label">
-        View
-        <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
-          <path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
     </div>
   );
 }

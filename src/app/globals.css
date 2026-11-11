@@ -1083,18 +1083,13 @@
     transform: scale(1.55);
     background: color-mix(in srgb, currentColor 14%, transparent);
   }
-  .cursor[data-state="view"] .cursor-ring {
-    transform: scale(2.3);
-    background: currentColor;
-  }
   /* Scroll form: a solid disc with a mouse icon, inside a page-progress ring. */
   .cursor[data-state="scroll"] .cursor-ring {
     transform: scale(1.5);
     background: currentColor;
   }
   .cursor-progress,
-  .cursor-mouse,
-  .cursor-label {
+  .cursor-mouse {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1136,20 +1131,6 @@
   }
   .cursor[data-state="scroll"][data-dir="up"] .wheel {
     animation-name: wheel-up;
-  }
-  .cursor-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    translate: -50% -50%;
-    font: 600 12px/1 var(--font-body);
-    letter-spacing: 0.02em;
-    color: var(--cursor-ink);
-    transform: scale(0.6);
-  }
-  .cursor[data-state="view"] .cursor-label {
-    opacity: 1;
-    transform: scale(1);
   }
   @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
     .cursor {
