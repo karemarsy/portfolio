@@ -1089,7 +1089,7 @@
     background: currentColor;
   }
   .cursor-progress,
-  .cursor-mouse {
+  .cursor-arrow {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1113,24 +1113,24 @@
     stroke-linecap: round;
     transition: stroke-dashoffset 0.15s linear;
   }
-  .cursor-mouse {
-    margin: -14px 0 0 -10px;
+  .cursor-arrow {
+    margin: -9px 0 0 -9px;
     color: var(--cursor-ink);
-    transform: scale(0.6);
+    transform: rotate(0deg) scale(0.6);
   }
   .cursor[data-state="scroll"] .cursor-progress {
     opacity: 1;
     transform: rotate(-90deg) scale(1);
   }
-  .cursor[data-state="scroll"] .cursor-mouse {
+  .cursor[data-state="scroll"] .cursor-arrow {
     opacity: 1;
-    transform: scale(0.82);
+    transform: rotate(0deg) scale(1);
+    animation: arrow-nudge 0.8s var(--ease) infinite;
   }
-  .cursor[data-state="scroll"] .wheel {
-    animation: wheel-down 0.7s var(--ease) infinite;
-  }
-  .cursor[data-state="scroll"][data-dir="up"] .wheel {
-    animation-name: wheel-up;
+  /* Scrolling up flips the arrow to point up. */
+  .cursor[data-state="scroll"][data-dir="up"] .cursor-arrow {
+    transform: rotate(180deg) scale(1);
+    animation-name: arrow-nudge-up;
   }
   @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
     .cursor {
@@ -1282,30 +1282,23 @@
     stroke-dashoffset: -20;
   }
 }
-@keyframes wheel-down {
-  0% {
-    transform: translateY(-2px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
+/* The arrow nudges the way it points: down while scrolling down, up while scrolling up. */
+@keyframes arrow-nudge {
+  0%,
   100% {
-    transform: translateY(5px);
-    opacity: 0;
+    translate: 0 -1.5px;
+  }
+  50% {
+    translate: 0 2px;
   }
 }
-@keyframes wheel-up {
-  0% {
-    transform: translateY(5px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
+@keyframes arrow-nudge-up {
+  0%,
   100% {
-    transform: translateY(-2px);
-    opacity: 0;
+    translate: 0 1.5px;
+  }
+  50% {
+    translate: 0 -2px;
   }
 }
 @keyframes sheet-flatten {

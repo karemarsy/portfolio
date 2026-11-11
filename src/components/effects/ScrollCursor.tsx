@@ -12,8 +12,8 @@ type State = "idle" | "link" | "scroll";
 
 /**
  * A ring that follows the mouse alongside the normal cursor. While the page scrolls it becomes a
- * scroll indicator: a disc with a mouse icon whose wheel rolls in the scroll direction, inside a
- * ring that shows how far down the page you are. It grows over links and buttons.
+ * scroll indicator: a disc with an arrow pointing the way you are scrolling, inside a ring that
+ * shows how far down the page you are. It grows over links and buttons.
  * Mouse and trackpad only; off when reduced motion is requested.
  */
 export function ScrollCursor() {
@@ -128,9 +128,14 @@ export function ScrollCursor() {
         <circle className="track" cx="34" cy="34" r="30" />
         <circle className="bar" cx="34" cy="34" r="30" strokeDasharray={ARC.toFixed(1)} strokeDashoffset={ARC.toFixed(1)} />
       </svg>
-      <svg className="cursor-mouse" width="20" height="28" viewBox="0 0 20 28" fill="none">
-        <rect x="1.5" y="1.5" width="17" height="25" rx="8.5" stroke="currentColor" strokeWidth="1.8" />
-        <line className="wheel" x1="10" y1="7" x2="10" y2="11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <svg className="cursor-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path
+          d="M9 2.5v13M3.5 10 9 15.5 14.5 10"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );

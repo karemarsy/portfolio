@@ -190,6 +190,8 @@ test("cursor ring follows the mouse and turns into a scroll indicator", async ({
   await page.mouse.wheel(0, 600);
   await expect(cursor).toHaveAttribute("data-state", "scroll");
   await expect(cursor).toHaveAttribute("data-dir", "down");
+  await page.mouse.wheel(0, -300);
+  await expect(cursor).toHaveAttribute("data-dir", "up");
   // Back to its resting form once scrolling stops.
   await expect(cursor).not.toHaveAttribute("data-state", "scroll", { timeout: 3000 });
 });
