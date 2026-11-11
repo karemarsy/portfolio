@@ -1089,7 +1089,7 @@
     background: currentColor;
   }
   .cursor-progress,
-  .cursor-arrow {
+  .cursor-mouse {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1113,23 +1113,30 @@
     stroke-linecap: round;
     transition: stroke-dashoffset 0.15s linear;
   }
-  .cursor-arrow {
-    margin: -9px 0 0 -9px;
+  .cursor-mouse {
+    margin: -14px 0 0 -10px;
     color: var(--cursor-ink);
-    transform: rotate(0deg) scale(0.6);
+    transform: scale(0.6);
+  }
+  .cursor-chevron {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: rotate 0.3s var(--ease);
   }
   .cursor[data-state="scroll"] .cursor-progress {
     opacity: 1;
     transform: rotate(-90deg) scale(1);
   }
-  .cursor[data-state="scroll"] .cursor-arrow {
+  .cursor[data-state="scroll"] .cursor-mouse {
     opacity: 1;
-    transform: rotate(0deg) scale(1);
+    transform: scale(0.85);
+  }
+  .cursor[data-state="scroll"] .cursor-chevron {
     animation: arrow-nudge 0.8s var(--ease) infinite;
   }
-  /* Scrolling up flips the arrow to point up. */
-  .cursor[data-state="scroll"][data-dir="up"] .cursor-arrow {
-    transform: rotate(180deg) scale(1);
+  /* Scrolling up flips the arrow inside the mouse to point up. */
+  .cursor[data-state="scroll"][data-dir="up"] .cursor-chevron {
+    rotate: 180deg;
     animation-name: arrow-nudge-up;
   }
   @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
