@@ -16,10 +16,9 @@ export const site = {
 
 export const navItems = [
   { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
+  { id: "career", label: "Career" },
   { id: "about", label: "About" },
-  { id: "stack", label: "Stack" },
 ] as const;
 
 /** Sections the navbar watches for its active-link indicator. */
-export const trackedSections = ["work", "experience", "about", "stack", "contact"] as const;
+export const trackedSections = ["work", "career", "about", "build", "contact"] as const;

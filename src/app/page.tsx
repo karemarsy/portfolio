@@ -3,10 +3,9 @@ import { ScrollCursor } from "@/components/effects/ScrollCursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
-import { Experience } from "@/components/sections/Experience";
+import { Career } from "@/components/sections/Career";
 import { Hero } from "@/components/sections/Hero";
 import { SelectedWork } from "@/components/sections/SelectedWork";
-import { TechStack } from "@/components/sections/TechStack";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 import { SmoothScroll } from "@/lib/motion/SmoothScroll";
@@ -36,9 +35,8 @@ export default function Home() {
       <main>
         <Hero />
         <SelectedWork />
-        <Experience />
+        <Career />
         <About />
-        <TechStack />
         <Contact />
       </main>
       <script

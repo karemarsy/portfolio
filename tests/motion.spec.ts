@@ -13,7 +13,7 @@ test("reduced motion disables smooth scroll", async ({ page }) => {
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
 });
 
-test.fixme("hash links still reach their section", async ({ page, isMobile }) => {
+test("hash links still reach their section", async ({ page, isMobile }) => {
   test.skip(isMobile, "the nav links live in the mobile menu");
   await page.goto("/");
   await page.getByRole("navigation").getByRole("link", { name: "Career" }).click();
