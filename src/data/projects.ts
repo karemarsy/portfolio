@@ -8,6 +8,28 @@ export type ProjectImage = {
 /** Colour of the project's card in the deck. */
 export type ProjectTone = "basalt" | "hill" | "accent" | "slate" | "mist";
 
+/** A floating label on a featured card: optional lead text, a bold part, optional tail. */
+export type CardChip = { label?: string; strong: string; after?: string };
+
+/** What a featured project shows on the home page. */
+export type FeatureCard = {
+  eyebrow: string;
+  role: string;
+  outcome: string;
+  summary: string;
+  stack: string[];
+  chips: [CardChip, CardChip];
+};
+
+/** The story on a featured project's own page. `draft` stays true until Arsene has checked it. */
+export type CaseStudy = {
+  problem: string;
+  owned: string[];
+  decisions: { title: string; tradeoff: string }[];
+  outcome: string;
+  draft: boolean;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -22,6 +44,10 @@ export type Project = {
   /** More screenshots, shown on the project's page. */
   gallery?: ProjectImage[];
   link?: { href: string; label: string };
+  /** Position among the four featured projects, 1 to 4. */
+  featured?: 1 | 2 | 3 | 4;
+  card?: FeatureCard;
+  caseStudy?: CaseStudy;
 };
 
 export type WorkGroup = {
@@ -40,6 +66,43 @@ export const workGroups: WorkGroup[] = [
     projects: [
       {
         slug: "adfinance",
+        featured: 1,
+        card: {
+          eyebrow: "Fintech · Core banking · Current role",
+          role: "Senior engineer",
+          outcome: "Systems that cut manual processing time by 40–60% for financial and public-sector clients.",
+          summary:
+            "Core banking, digital channels and regulator-ready reporting across East and West Africa. I build it end to end, including encryption, access control and data protection.",
+          stack: ["NestJS", "Next.js", "PostgreSQL", "Keycloak", "AWS"],
+          chips: [
+            { label: "Role", strong: "Senior engineer" },
+            { strong: "40–60%", after: "less manual work" },
+          ],
+        },
+        caseStudy: {
+          problem:
+            "Financial institutions and public-sector clients ran key processes by hand, and their systems hold sensitive financial and personal data that regulators expect to be protected and reportable.",
+          owned: [
+            "Full-stack features from the interface to the database, in React, Next.js, NestJS, Prisma and PostgreSQL",
+            "Secure REST APIs and third-party integrations, with sign-in and role-based access in Keycloak",
+            "Security-sensitive features: encryption, access control and data protection",
+            "Tests, CI/CD pipelines and Docker deployments to AWS",
+          ],
+          decisions: [
+            {
+              title: "Access control in Keycloak, not in each service",
+              tradeoff:
+                "One place to manage roles and sign-in for every client, at the cost of running and upgrading Keycloak itself.",
+            },
+            {
+              title: "Encrypt sensitive fields in the application",
+              tradeoff:
+                "Data stays protected even in database copies and backups, but searching those fields needs a separate hashed index.",
+            },
+          ],
+          outcome: "Manual processing time for clients went down by 40–60%.",
+          draft: true,
+        },
         title: "ADFinance",
         kind: "Fintech, core banking",
         badge: "Current role",
@@ -63,6 +126,39 @@ export const workGroups: WorkGroup[] = [
     projects: [
       {
         slug: "personal-finance-assistant",
+        featured: 2,
+        card: {
+          eyebrow: "Personal finance · Own product",
+          role: "Solo, end to end",
+          outcome: "A money coach that understands everyday Kinyarwanda, and never sends your data off the phone.",
+          summary: "Built around three questions: how much can I spend today, can I afford this, and how close am I to my goal?",
+          stack: ["React", "Next.js", "Tailwind CSS"],
+          chips: [
+            { label: "Role", strong: "Solo, end to end" },
+            { label: "Data", strong: "stays on the phone" },
+          ],
+        },
+        caseStudy: {
+          problem:
+            "Budgeting apps ask people to hand over their financial data and to think in categories and charts. Most people only want to know what they can spend today and whether they can afford something.",
+          owned: [
+            "The product idea, the design and the build, on my own",
+            "A rule-based coach that answers questions about spending, including in everyday Kinyarwanda",
+            "Storage that keeps every figure on the phone",
+          ],
+          decisions: [
+            {
+              title: "Three questions instead of a dashboard",
+              tradeoff: "The app is quick to read every day, but it shows less detail than a full budgeting tool.",
+            },
+            {
+              title: "A rule-based coach, not a cloud AI model",
+              tradeoff: "Answers are predictable and nothing leaves the phone, but the coach only understands the phrasings it was built for.",
+            },
+          ],
+          outcome: "A private money app that answers the three questions people actually ask, with their data kept on their own phone.",
+          draft: true,
+        },
         title: "Personal Finance Assistant",
         kind: "Personal finance, mobile",
         badge: "Personal project",
@@ -85,6 +181,35 @@ export const workGroups: WorkGroup[] = [
       },
       {
         slug: "jukar",
+        featured: 3,
+        card: {
+          eyebrow: "Non-profit · Rwanda",
+          role: "Family non-profit",
+          outcome: "Gives supporters of a family-led initiative a clear way to help keep children in school.",
+          summary: "The story behind the work, told simply, with a direct path from reading to helping.",
+          stack: ["React", "Next.js", "Tailwind CSS"],
+          chips: [
+            { label: "Client", strong: "Family non-profit" },
+            { strong: "Read → help", after: "in one path" },
+          ],
+        },
+        caseStudy: {
+          problem:
+            "Jukar, a family-led initiative in Rwanda, keeps orphaned children and children from struggling families in school. Supporters needed to understand the story quickly and find a clear way to help.",
+          owned: ["The website from structure and copy layout to the build", "The path from reading the story to helping"],
+          decisions: [
+            {
+              title: "Story first, then one clear way to help",
+              tradeoff: "Visitors are never lost in options, but the site does less than a full donation platform.",
+            },
+            {
+              title: "A static Next.js site",
+              tradeoff: "Fast, cheap to host and easy for a small team to keep running, with no content system to manage.",
+            },
+          ],
+          outcome: "Supporters get the story and a direct way to help in one short path.",
+          draft: true,
+        },
         title: "Jukar",
         kind: "Non-profit",
         badge: "Built for an NGO",
@@ -152,6 +277,35 @@ export const workGroups: WorkGroup[] = [
       },
       {
         slug: "rock-tech-lithium",
+        featured: 4,
+        card: {
+          eyebrow: "Corporate web · Octan Group client",
+          role: "Frontend lead",
+          outcome: "Reworked the frontend architecture to cut page load times for a German-Canadian lithium producer.",
+          summary: "Next.js and Tailwind CSS, rebuilt for speed and responsiveness without changing the brand.",
+          stack: ["Next.js", "Tailwind CSS", "Performance"],
+          chips: [
+            { label: "Role", strong: "Frontend lead" },
+            { strong: "Faster", after: "page loads" },
+          ],
+        },
+        caseStudy: {
+          problem:
+            "Rock Tech Lithium, a German-Canadian lithium hydroxide producer, had a corporate site that loaded slowly and felt heavy on phones.",
+          owned: ["The frontend architecture rework in Next.js and Tailwind CSS", "Responsive layouts across the site"],
+          decisions: [
+            {
+              title: "Rework the architecture, keep the brand",
+              tradeoff: "Visitors see the same company and design, faster, but the speed gains had to come from structure rather than a redesign.",
+            },
+            {
+              title: "Tailwind CSS for styling",
+              tradeoff: "Smaller, consistent styles across pages, at the cost of rewriting the existing stylesheets.",
+            },
+          ],
+          outcome: "Page load times went down and the site became more responsive.",
+          draft: true,
+        },
         title: "Rock Tech Lithium",
         kind: "Corporate web",
         badge: "Client work",
