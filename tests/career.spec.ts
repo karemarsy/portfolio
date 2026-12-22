@@ -110,3 +110,16 @@ test("dock apps show a focus ring when reached by keyboard", async ({ page, isMo
   });
   expect(ring).toBe(true);
 });
+
+test("a dock app reached by keyboard is not hidden behind the boot screen", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard pass on desktop");
+  const first = page.locator("#career .dapp").first();
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press("Tab");
+    if (await first.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(first).toBeFocused();
+  // The laptop has opened and booted, so the dock is on a lit screen (a 3D hit test alone would
+  // still find the button on the closed lid).
+  await expect(page.locator("#career .boot")).toHaveCSS("visibility", "hidden", { timeout: 8000 });
+});

@@ -2000,3 +2000,17 @@
     contain-intrinsic-size: auto 320px;
   }
 }
+
+@layer components {
+  /* A phone shows one phase at a time while the scene scrolls. With reduced motion there is no
+     scene to scroll, so list every phase with its text. */
+  @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+    .phases li:not(.on) {
+      display: block;
+    }
+    .phases .pd {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+}

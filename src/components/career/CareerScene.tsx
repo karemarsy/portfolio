@@ -10,6 +10,7 @@ import { chapters, type ChapterId } from "@/data/career";
 import { site } from "@/data/site";
 import { yearAt } from "@/lib/career";
 import { setMarkerLabel } from "@/lib/motion/marker";
+import { getLenis } from "@/lib/motion/SmoothScroll";
 import { prefersReducedMotion } from "@/lib/motion/reduced";
 import { ChapterWindow } from "./ChapterWindow";
 import { Dock } from "./Dock";
@@ -64,6 +65,13 @@ export function CareerScene() {
       const tiles = q(".shots i") as HTMLElement[];
       const reduced = prefersReducedMotion();
       const touch = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      // Every listener is removed on cleanup: the hook can run twice on the same nodes (Strict Mode, a remount).
+      const offs: (() => void)[] = [];
+      const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement | Window, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+        el.addEventListener(type, fn as EventListener);
+        offs.push(() => el.removeEventListener(type, fn as EventListener));
+      };
+      const offAll = () => offs.splice(0).forEach((off) => off());
 
       const fit = () =>
         Math.min((window.innerWidth * 0.92) / laptop.offsetWidth, (window.innerHeight - 150) / ((laptop.offsetWidth / 16) * 10.3));
@@ -137,12 +145,12 @@ export function CareerScene() {
       };
       apps.forEach((b) => {
         if (!touch) {
-          b.addEventListener("pointerenter", () => pick(b));
-          b.addEventListener("pointerleave", () => pick(null));
+          on(b, "pointerenter", () => pick(b));
+          on(b, "pointerleave", () => pick(null));
         }
-        b.addEventListener("focus", () => pick(b));
-        b.addEventListener("blur", () => pick(null));
-        b.addEventListener("click", () => pick(picked === b ? null : b));
+        on(b, "focus", () => pick(b));
+        on(b, "blur", () => pick(null));
+        on(b, "click", () => pick(picked === b ? null : b));
       });
 
       function unzoom(instant = false) {
@@ -163,8 +171,8 @@ export function CareerScene() {
         paint();
       }
       wins.forEach((w) => {
-        w.addEventListener("click", () => focus === "all" && zoom(w));
-        w.addEventListener("keydown", (e) => {
+        on(w, "click", () => void (focus === "all" && zoom(w)));
+        on(w, "keydown", (e) => {
           if (focus !== "all") return;
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -187,8 +195,8 @@ export function CareerScene() {
         gsap.set([allcard, tline], { autoAlpha: 1 });
         story(9);
         setFocus("all", 3);
-        window.addEventListener("resize", place);
-        return () => window.removeEventListener("resize", place);
+        on(window, "resize", place);
+        return offAll;
       }
 
       const line = wA.querySelector<SVGPathElement>(".line")!;
@@ -235,7 +243,7 @@ export function CareerScene() {
       }
 
       sync(0);
-      ScrollTrigger.create({
+      const st = ScrollTrigger.create({
         trigger: section,
         start: "top top",
         end: "bottom bottom",
@@ -250,6 +258,20 @@ export function CareerScene() {
           sync(tl.time()); // ScrollTrigger may have moved the timeline silently, without onUpdate
         },
       });
+
+      // Tabbing into the dock while the lid is still closed would focus buttons nobody can see:
+      // move the scene on to the open laptop first.
+      const OPEN = 2.2;
+      const dockEl = apps[0]?.parentElement;
+      if (dockEl)
+        on(dockEl, "focusin", () => {
+          if (tl.time() >= OPEN) return;
+          const y = st.start + (OPEN / tl.duration()) * (st.end - st.start);
+          const lenis = getLenis();
+          if (lenis) lenis.scrollTo(y, { immediate: true });
+          else window.scrollTo({ top: y });
+        });
+      return offAll;
     },
     { scope: root },
   );

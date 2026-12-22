@@ -63,3 +63,12 @@ test("reduced motion: no pin, phases still switch", async ({ page, isMobile }) =
   await expect(page.locator("#build .pp-ship")).toBeVisible();
   await expect(page.locator("#build .pp-test")).toBeHidden();
 });
+
+test("on a phone with reduced motion every phase can be read", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the phone layout shows one phase at a time");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const texts = page.locator("#build .phases .pd p");
+  await expect(texts).toHaveCount(8);
+  for (let i = 0; i < 8; i++) await expect(texts.nth(i)).toBeVisible();
+});
