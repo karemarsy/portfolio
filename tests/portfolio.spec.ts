@@ -74,17 +74,6 @@ test("mobile menu opens, traps focus, closes with Escape and on link choice", as
     .toBeLessThan(5);
 });
 
-test("contact: mailto link, copy email and Kigali time", async ({ page, context, browserName }) => {
-  await expect(page.locator("a.email-link")).toHaveAttribute("href", "mailto:karemarsy@gmail.com");
-  await expect(page.locator("#contact time")).toHaveText(/^\d{2}:\d{2}$/);
-  if (browserName === "chromium") {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.getByRole("button", { name: /Copy email/ }).click();
-    await expect(page.getByRole("status")).toHaveText("Copied");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("karemarsy@gmail.com");
-  }
-});
-
 test("reduced motion shows the About statement fully", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();

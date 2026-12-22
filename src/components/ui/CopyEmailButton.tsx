@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_LABEL = "Copy email";
 
-export function CopyEmailButton({ email }: { email: string }) {
+export function CopyEmailButton({ email, className = "btn btn-dark" }: { email: string; className?: string }) {
   const [label, setLabel] = useState(DEFAULT_LABEL);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -23,7 +23,7 @@ export function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <>
-      <button type="button" className="btn btn-dark" onClick={copy}>
+      <button type="button" className={className} onClick={copy}>
         <span className="roll">
           <span>{label}</span>
           <span aria-hidden="true">{DEFAULT_LABEL}</span>

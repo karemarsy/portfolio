@@ -31,3 +31,13 @@ test("the projects page opens a project from its Index row", async ({ page }) =>
   await page.getByRole("button", { name: /Glowell/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 });
+
+test("index titles keep the row colour (the process panels' code colours stay inside the code view)", async ({ page }) => {
+  await page.goto("/");
+  const row = page.locator("#work .row").first();
+  const [rowColor, titleColor] = await row.evaluate((r) => [
+    getComputedStyle(r).color,
+    getComputedStyle(r.querySelector(".t")!).color,
+  ]);
+  expect(titleColor).toBe(rowColor);
+});

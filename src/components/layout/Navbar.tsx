@@ -8,19 +8,16 @@ import { MobileMenu } from "./MobileMenu";
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [onAccent, setOnAccent] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Hide while scrolling down past the hero; switch to dark text over the orange contact section.
+  // Hide while scrolling down past the hero.
   useEffect(() => {
-    const contact = document.getElementById("contact");
     let lastY = window.scrollY;
     let frame = 0;
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      setOnAccent(contact ? contact.getBoundingClientRect().top < 70 : false);
       setHidden(y > lastY && y > window.innerHeight * 0.6);
       lastY = y;
     };
@@ -55,20 +52,20 @@ export function Navbar() {
 
   return (
     <>
-      <header className={cn("nav", hidden && !menuOpen && "is-hidden", onAccent && "on-accent")}>
+      <header className={cn("nav", hidden && !menuOpen && "is-hidden")}>
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-[var(--gutter)] py-[22px]">
-          <a className="brand inline-flex min-h-11 items-center" href="#top" aria-label={`${site.shortName}, back to top`}>
+          <a
+            className="brand inline-flex min-h-11 items-center"
+            href="#top"
+            aria-label={`${site.shortName}, back to top`}
+          >
             {site.shortName}
           </a>
           <nav aria-label="Main" className="hidden wide:block">
             <ul className="flex items-center gap-[30px]">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <a
-                    className="nav-link"
-                    href={`#${item.id}`}
-                    aria-current={active === item.id ? "true" : undefined}
-                  >
+                  <a className="nav-link" href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
                     {item.label}
                   </a>
                 </li>
