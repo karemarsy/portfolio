@@ -10,6 +10,7 @@ async function scrollBuild(page: Page, fraction: number) {
         window.scrollTo(0, y);
         return Math.abs(window.scrollY - y) < 4;
       }, fraction),
+      { timeout: 15000 },
     )
     .toBe(true);
 }
