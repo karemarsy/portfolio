@@ -234,6 +234,7 @@ export function CareerScene() {
         else setFocus("boot", 0);
       }
 
+      sync(0);
       ScrollTrigger.create({
         trigger: section,
         start: "top top",
@@ -241,8 +242,14 @@ export function CareerScene() {
         animation: tl,
         scrub: 1,
         invalidateOnRefresh: true,
+        // scrub only follows scroll *changes*, and the first refresh resets to 0: when the trigger is
+        // measured, finish any scrub in flight and jump to where the page is (a reload restores the scroll)
+        onRefresh: (self) => {
+          self.getTween()?.progress(1);
+          tl.progress(self.progress);
+          sync(tl.time()); // ScrollTrigger may have moved the timeline silently, without onUpdate
+        },
       });
-      sync(0);
     },
     { scope: root },
   );

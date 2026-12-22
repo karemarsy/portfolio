@@ -85,13 +85,11 @@
    Base
    ------------------------------------------------------------------ */
 @layer base {
+  /* No CSS smooth scrolling: Lenis does it (anchors included). ScrollTrigger caches a smooth
+     value it reads at load and writes it back inline after every refresh, which fights Lenis. */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: env(safe-area-inset-top, 0px);
     background: var(--basalt);
-  }
-  html.lenis {
-    scroll-behavior: auto;
   }
   body {
     margin: 0;

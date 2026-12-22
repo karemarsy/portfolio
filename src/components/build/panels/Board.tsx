@@ -25,8 +25,7 @@ export function Board() {
         </h5>
         <div className="card story">
           <span className="pri">Must</span>
-          <b>As an ops manager</b>, I want a live dashboard of open jobs, so I
-          see delays before clients do.
+          <b>As an ops manager</b>, I want a live dashboard of open jobs, so I see delays before clients do.
           <ul>
             <li>Updates within 5 seconds</li>
             <li>Filters by region and team</li>
@@ -34,13 +33,11 @@ export function Board() {
         </div>
         <div className="card story">
           <span className="pri">Must</span>
-          <b>As a dispatcher</b>, I want to assign a job in one click, so the
-          field team knows at once.
+          <b>As a dispatcher</b>, I want to assign a job in one click, so the field team knows at once.
         </div>
         <div className="card story">
           <span className="pri sh">Should</span>
-          <b>As an admin</b>, I want every change logged, so I can trace any
-          decision.
+          <b>As an admin</b>, I want every change logged, so I can trace any decision.
         </div>
       </div>
       <div className="col">

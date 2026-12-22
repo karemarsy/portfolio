@@ -1,0 +1,64 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Scrolls to a fraction (0..1) of the build section's pinned scroll distance, repeating until Lenis lets it stick. */
+async function scrollBuild(page: Page, fraction: number) {
+  await expect
+    .poll(() =>
+      page.evaluate((f) => {
+        const s = document.getElementById("build")!;
+        const y = Math.round(s.offsetTop + (s.offsetHeight - window.innerHeight) * f);
+        window.scrollTo(0, y);
+        return Math.abs(window.scrollY - y) < 4;
+      }, fraction),
+    )
+    .toBe(true);
+}
+
+const current = (page: Page) => page.locator('#build li:has(button[aria-current="step"])');
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("load");
+});
+
+test("the section introduces the process", async ({ page }) => {
+  const s = page.locator("#build");
+  await expect(s.getByRole("heading", { level: 2 })).toHaveText("From an idea to a live app.");
+  await expect(s.getByText("How I build · idea → live")).toBeAttached();
+  await expect(s.locator("ol button")).toHaveCount(8);
+});
+
+test("phases advance with scroll", async ({ page }) => {
+  await scrollBuild(page, 0.55);
+  await expect(current(page)).toContainText("Secure it", { timeout: 8000 });
+});
+
+test("run phase shows the live dashboard", async ({ page }) => {
+  await scrollBuild(page, 1);
+  await expect(page.locator("#pPhone")).toBeVisible({ timeout: 8000 });
+  await expect(page.locator("#pPhone")).toContainText("18,426");
+});
+
+test("keyboard reaches and drives the phases", async ({ page, isMobile }) => {
+  test.skip(isMobile, "only the active phase is shown on a phone");
+  await scrollBuild(page, 0);
+  const target = page.locator("#build ol button", { hasText: "Test it" });
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press("Tab");
+    if (await target.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(target).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(target).toHaveAttribute("aria-current", "step", { timeout: 8000 });
+});
+
+test("reduced motion: no pin, phases still switch", async ({ page, isMobile }) => {
+  test.skip(isMobile, "only the active phase is shown on a phone");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const h = await page.evaluate(() => [document.getElementById("build")!.offsetHeight, window.innerHeight]);
+  expect(h[0]).toBeLessThan(h[1] * 3);
+  await page.locator("#build ol button", { hasText: "Ship it" }).click();
+  await expect(page.locator("#build .pp-ship")).toBeVisible();
+  await expect(page.locator("#build .pp-test")).toBeHidden();
+});

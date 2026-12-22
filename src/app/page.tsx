@@ -5,6 +5,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Career } from "@/components/sections/Career";
 import { Hero } from "@/components/sections/Hero";
+import { HowIBuild } from "@/components/sections/HowIBuild";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
@@ -37,6 +38,7 @@ export default function Home() {
         <SelectedWork />
         <Career />
         <About />
+        <HowIBuild />
         <Contact />
       </main>
       <script

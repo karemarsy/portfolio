@@ -11,7 +11,7 @@ test("renders every section with no console errors", async ({ page }) => {
   page.on("console", (msg) => msg.type() === "error" && errors.push(msg.text()));
   page.on("pageerror", (err) => errors.push(err.message));
   await page.reload();
-  for (const id of ["top", "work", "career", "about", "contact"]) {
+  for (const id of ["top", "work", "career", "about", "build", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   await expect(page.getByRole("heading", { level: 1, name: "Arsene Karema" })).toBeVisible();

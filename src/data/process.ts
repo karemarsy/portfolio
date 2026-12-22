@@ -3,15 +3,7 @@
  * operations team) followed through every phase of real work. No real product or client.
  */
 
-export type PhaseKey =
-  | "understand"
-  | "design"
-  | "data"
-  | "api"
-  | "security"
-  | "tests"
-  | "ship"
-  | "live";
+export type PhaseKey = "understand" | "design" | "data" | "api" | "security" | "tests" | "ship" | "live";
 
 export type Phase = {
   key: PhaseKey;

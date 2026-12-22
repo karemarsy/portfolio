@@ -79,10 +79,7 @@ export function Security() {
       <div className="sec-cards">
         <div className="scard">
           <h6>Sign-in</h6>
-          <p>
-            Single sign-on for every team, short sessions and two-step login for
-            admins.
-          </p>
+          <p>Single sign-on for every team, short sessions and two-step login for admins.</p>
           <div className="chips">
             <span>Keycloak</span>
             <span>MFA</span>
@@ -91,10 +88,7 @@ export function Security() {
         </div>
         <div className="scard">
           <h6>Data protection</h6>
-          <p>
-            Emails and phone numbers are encrypted before they reach the
-            database; the keys live outside it.
-          </p>
+          <p>Emails and phone numbers are encrypted before they reach the database; the keys live outside it.</p>
           <div className="chips">
             <span>AES-256</span>
             <span>Key vault</span>
@@ -103,14 +97,11 @@ export function Security() {
         </div>
       </div>
       <div className="audit">
-        <span className="lk">audit</span> 09:41:02 dispatcher.k job.assign
-        JB-1042 → north team
+        <span className="lk">audit</span> 09:41:02 dispatcher.k job.assign JB-1042 → north team
         <br />
-        <span className="lk">audit</span> 09:41:37 manager.m report.export week
-        51 · csv
+        <span className="lk">audit</span> 09:41:37 manager.m report.export week 51 · csv
         <br />
-        <span className="lk">audit</span> 09:42:10 admin.r user.role viewer →
-        dispatcher
+        <span className="lk">audit</span> 09:42:10 admin.r user.role viewer → dispatcher
       </div>
     </div>
   );

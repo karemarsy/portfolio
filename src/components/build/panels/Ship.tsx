@@ -72,8 +72,7 @@ export function Ship() {
           <span className="ok">✓</span> smoke tests passed on production
         </div>
         <div className="rel">
-          <h6>Release 1.0.0</h6>Three stories done, shown to the client and
-          signed off.
+          <h6>Release 1.0.0</h6>Three stories done, shown to the client and signed off.
           <ul>
             <li>Live jobs dashboard</li>
             <li>One-click assignment</li>

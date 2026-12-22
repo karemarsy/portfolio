@@ -63,8 +63,7 @@ export function Design() {
           </small>
         </div>
         <div className="pin">
-          <i>OL</i>Make late jobs stand out?{" "}
-          <b style={{ color: "#46d39a" }}>✓ done</b>
+          <i>OL</i>Make late jobs stand out? <b style={{ color: "#46d39a" }}>✓ done</b>
         </div>
       </div>
     </div>

@@ -8,10 +8,7 @@ function monthlyPoints(values: number[]) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const step = 300 / (values.length - 1);
-  return values.map(
-    (v, i) =>
-      `${(i * step).toFixed(1)} ${(83.5 - ((v - min) / (max - min)) * 59).toFixed(1)}`,
-  );
+  return values.map((v, i) => `${(i * step).toFixed(1)} ${(83.5 - ((v - min) / (max - min)) * 59).toFixed(1)}`);
 }
 
 // Weekly requests and closed jobs, and team workload: decoration around the real figures above.
@@ -29,13 +26,7 @@ const TEAMS: [string, number, number][] = [
 ];
 const MONTHS = ["Jan", "Mar", "May", "Jul", "Sep"];
 
-function Bars({
-  rows,
-  accent,
-}: {
-  rows: [string, number][];
-  accent?: boolean;
-}) {
+function Bars({ rows, accent }: { rows: [string, number][]; accent?: boolean }) {
   const max = Math.max(...rows.map(([, n]) => n));
   return (
     <div className="d-bars">
@@ -43,10 +34,7 @@ function Bars({
         <p key={name}>
           <span>{name}</span>
           <i>
-            <u
-              className={accent ? "b" : undefined}
-              style={{ width: pct(n, max) }}
-            />
+            <u className={accent ? "b" : undefined} style={{ width: pct(n, max) }} />
           </i>
           <b>{fmt(n)}</b>
         </p>
@@ -67,15 +55,7 @@ export function Dashboard({ size = "frame" }: { size?: "frame" | "live" }) {
     <div className="dash" data-size={size}>
       <aside>
         <b>◆ Ops</b>
-        {[
-          "Dashboard",
-          "Jobs",
-          "Teams",
-          "Customers",
-          "Regions",
-          "Reports",
-          "Settings",
-        ].map((n, i) => (
+        {["Dashboard", "Jobs", "Teams", "Customers", "Regions", "Reports", "Settings"].map((n, i) => (
           <i key={n} className={i === 0 ? "on" : undefined}>
             {n}
           </i>
@@ -92,15 +72,7 @@ export function Dashboard({ size = "frame" }: { size?: "frame" | "live" }) {
           <em className="d-btn">Export</em>
         </div>
         <div className="d-tabs">
-          {[
-            "Statistics",
-            "Jobs",
-            "Teams",
-            "Regions",
-            "Service levels",
-            "Customers",
-            "More (2)",
-          ].map((n, i) => (
+          {["Statistics", "Jobs", "Teams", "Regions", "Service levels", "Customers", "More (2)"].map((n, i) => (
             <i key={n} className={i === 0 ? "on" : undefined}>
               {n}
             </i>
@@ -140,10 +112,7 @@ export function Dashboard({ size = "frame" }: { size?: "frame" | "live" }) {
           </div>
           <div className="d-card d-donut">
             <small>Closed on time</small>
-            <div
-              className="d-ring"
-              style={{ "--v": onTime } as React.CSSProperties}
-            >
+            <div className="d-ring" style={{ "--v": onTime } as React.CSSProperties}>
               <b>{onTime}%</b>
               <span>on time</span>
             </div>
