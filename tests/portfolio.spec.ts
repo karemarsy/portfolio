@@ -100,11 +100,24 @@ test("cursor ring follows the mouse and turns into a scroll indicator", async ({
     await expect(cursor).toBeHidden();
     return;
   }
-  await page.mouse.move(400, 400);
-  await expect(cursor).toHaveClass(/is-on/);
-  await page.mouse.wheel(0, 600);
-  await expect(cursor).toHaveAttribute("data-state", "scroll");
+  // Inputs sent before hydration are missed, so repeat each one until the page has seen it.
+  let nudge = 400;
+  await expect(async () => {
+    await page.mouse.move(nudge, 400);
+    nudge += 1;
+    await expect(cursor).toHaveClass(/is-on/, { timeout: 500 });
+  }).toPass();
+  await expect(async () => {
+    await page.mouse.wheel(0, 600);
+    await expect(cursor).toHaveAttribute("data-state", "scroll", { timeout: 500 });
+  }).toPass();
   await expect(cursor).toHaveAttribute("data-dir", "down");
+  // Let the smooth scroll finish its downward glide, or a short wheel up only shortens the glide.
+  await expect.poll(async () => {
+    const a = await page.evaluate(() => scrollY);
+    await page.waitForTimeout(150);
+    return (await page.evaluate(() => scrollY)) - a;
+  }).toBe(0);
   await page.mouse.wheel(0, -300);
   await expect(cursor).toHaveAttribute("data-dir", "up");
   // Back to its resting form once scrolling stops.
