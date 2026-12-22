@@ -160,25 +160,6 @@ test("decorative layers stay out of the accessibility tree and still under reduc
   await expect(frame).toHaveCSS("rotate", "none");
 });
 
-test("project deck lists every project with its number", async ({ page }) => {
-  const deck = page.getByRole("list", { name: "Projects" });
-  const cards = deck.getByRole("article");
-  await expect(cards).toHaveCount(7);
-  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText("ADFinance");
-  await expect(cards.last().getByLabel("Project 7 of 7")).toBeVisible();
-});
-
-test("pinned deck cards recede as the next card covers them", async ({ page, isMobile }) => {
-  test.skip(isMobile, "Cards pin on wide screens only");
-  const deck = page.getByRole("list", { name: "Projects" });
-  await deck.scrollIntoViewIfNeeded();
-  const second = page.locator(".deck-item").nth(1);
-  await second.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 92));
-  await expect
-    .poll(() => page.locator(".deck-card").first().evaluate((el) => Number(el.style.getPropertyValue("--recede") || 0)))
-    .toBeGreaterThan(0.8);
-});
-
 test("cursor ring follows the mouse and turns into a scroll indicator", async ({ page, isMobile }) => {
   const cursor = page.locator(".cursor");
   if (isMobile) {

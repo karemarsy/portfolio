@@ -56,9 +56,6 @@ export type WorkGroup = {
   projects: Project[];
 };
 
-export const workIntro =
-  "Fifteen projects from ten years: the banking platform I work on today, products I built on my own, client work from my years leading frontend at Octan Group, and sites from my Upwork portfolio.";
-
 export const workGroups: WorkGroup[] = [
   {
     title: "At ADFinance",

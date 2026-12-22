@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ProjectWall } from "@/components/projects/ProjectWall";
+import Link from "next/link";
+import { ProjectsIndex } from "@/components/projects/ProjectsIndex";
 import { site } from "@/data/site";
 import { projectEntries } from "@/lib/projects";
 
@@ -10,5 +11,15 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return <ProjectWall entries={projectEntries} />;
+  return (
+    <main className="work projects-page">
+      <div className="wrap">
+        <Link className="link-arrow back-link" href="/#work">
+          <span aria-hidden="true">←</span> Back to the home page
+        </Link>
+        <h1 className="display projects-title">Projects</h1>
+        <ProjectsIndex entries={projectEntries} />
+      </div>
+    </main>
+  );
 }

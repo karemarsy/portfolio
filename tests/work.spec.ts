@@ -1,0 +1,33 @@
+import { expect, test } from "@playwright/test";
+
+const FEATURED = ["adfinance", "personal-finance-assistant", "jukar", "rock-tech-lithium"];
+
+test("four featured projects, each with its case study link", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#work article");
+  await expect(cards).toHaveCount(4);
+  for (const [i, slug] of FEATURED.entries()) {
+    await expect(cards.nth(i).getByRole("link", { name: /Read the case study/ })).toHaveAttribute("href", `/projects/${slug}`);
+  }
+});
+
+test("the Index lists the other eleven projects", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#work ol > li")).toHaveCount(11);
+  await expect(page.locator("#work ol")).not.toContainText("ADFinance");
+});
+
+test("reduced motion: cards are fully shown, no reveal or tilt", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const shot = page.locator("#work .f-shot").first();
+  await shot.scrollIntoViewIfNeeded();
+  await expect(shot).toHaveCSS("clip-path", "none");
+  await expect(page.locator("#work .f-card").first()).toHaveCSS("transform", "none");
+});
+
+test("the projects page opens a project from its Index row", async ({ page }) => {
+  await page.goto("/projects");
+  await page.getByRole("button", { name: /Glowell/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
