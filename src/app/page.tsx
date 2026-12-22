@@ -9,6 +9,7 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { TechStack } from "@/components/sections/TechStack";
 import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
+import { SmoothScroll } from "@/lib/motion/SmoothScroll";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -28,6 +29,7 @@ export default function Home() {
       <a className="skip-link" href="#work">
         Skip to selected work
       </a>
+      <SmoothScroll />
       <Navbar />
       <MotionEffects />
       <ScrollCursor />

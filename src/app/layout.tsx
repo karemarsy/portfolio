@@ -69,7 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // React hydrates. This suppresses only those elements' own attribute mismatches, not their children's.
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >

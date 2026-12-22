@@ -90,6 +90,9 @@
     scroll-padding-top: env(safe-area-inset-top, 0px);
     background: var(--basalt);
   }
+  html.lenis {
+    scroll-behavior: auto;
+  }
   body {
     margin: 0;
     padding-top: env(safe-area-inset-top, 0px);
