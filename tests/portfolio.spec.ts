@@ -82,14 +82,18 @@ test("reduced motion shows the About statement fully", async ({ page }) => {
 });
 
 test("decorative layers stay out of the accessibility tree and still under reduced motion", async ({ page }) => {
+  for (const sel of ["#lift", ".hero-cmd", "#build .proc-stage", "#contact canvas"]) {
+    await expect(page.locator(sel)).toHaveAttribute("aria-hidden", "true");
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  await expect(page.locator(".plates")).toHaveAttribute("aria-hidden", "true");
-  const frame = page.locator("#work .case-frame").first();
-  await expect(frame).toHaveCSS("opacity", "1");
-  await expect(frame).toHaveCSS("rotate", "none");
+  for (const sel of ["#lift", ".hero-cmd", "#build .proc-stage"]) {
+    await expect(page.locator(sel)).toHaveAttribute("aria-hidden", "true");
+  }
+  const card = page.locator("#work .f-card").first();
+  await expect(card).toHaveCSS("opacity", "1");
+  await expect(card).toHaveCSS("transform", "none");
 });
-
 test("cursor ring follows the mouse and turns into a scroll indicator", async ({ page, isMobile }) => {
   const cursor = page.locator(".cursor");
   if (isMobile) {
@@ -105,4 +109,12 @@ test("cursor ring follows the mouse and turns into a scroll indicator", async ({
   await expect(cursor).toHaveAttribute("data-dir", "up");
   // Back to its resting form once scrolling stops.
   await expect(cursor).not.toHaveAttribute("data-state", "scroll", { timeout: 3000 });
+  // It steps aside over things that have their own pointer effect (cards, the Index, the process stage).
+  const card = page.locator("#work .f-media").first();
+  await card.scrollIntoViewIfNeeded();
+  const box = (await card.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(cursor).not.toHaveClass(/is-on/);
+  await page.mouse.move(box.x + box.width / 2, Math.max(5, box.y - 60));
+  await expect(cursor).toHaveClass(/is-on/);
 });

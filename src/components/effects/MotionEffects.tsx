@@ -1,28 +1,60 @@
 "use client";
 
 import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "@/lib/motion/reduced";
 import { clamp } from "@/lib/utils";
 
-/** Largest card tilt, in degrees. */
-const TILT = 4;
+gsap.registerPlugin(ScrollTrigger);
+
 /** How far outside a magnetic element the pull starts, in px. */
 const MAGNET_REACH = 40;
 const MAGNET_MAX_X = 8;
 const MAGNET_MAX_Y = 6;
 
+/** Section headings rise in line by line; Index rows and the process phases stagger in. */
+function entrances() {
+  const ctx = gsap.context(() => {
+    const rise = { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: "power3.out" };
+    gsap.utils.toArray<HTMLElement>(".sec-head, #about .wrap, .proc-side, #contact .wrap").forEach((el) => {
+      const lines = el.querySelectorAll(".depth, h2:not(.ct-h), .proc-lede, .sec-head p");
+      if (lines.length) gsap.from(lines, { ...rise, scrollTrigger: { trigger: el, start: "top 82%" } });
+    });
+    if (document.getElementById("index"))
+      gsap.from("#index h3, #index .row", {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.04,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#index", start: "top 80%" },
+      });
+    if (document.getElementById("build"))
+      gsap.from("#build .phases li", {
+        x: -16,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: "power3.out",
+        scrollTrigger: { trigger: "#build", start: "top 70%" },
+      });
+  });
+  return () => ctx.revert();
+}
+
 /**
- * Page-wide pointer effects, attached once with a single listener:
- * project frames tilt toward the pointer with a moving highlight, and
- * elements marked `data-magnetic` lean toward a nearby pointer.
- * Only runs with a mouse or trackpad and when motion is allowed.
+ * Page-wide motion: the shared entrances above (off under reduced motion), and elements marked
+ * `data-magnetic` leaning toward a nearby pointer (mouse or trackpad only).
  */
 export function MotionEffects() {
+  useEffect(() => (prefersReducedMotion() ? undefined : entrances()), []);
+
   useEffect(() => {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let last: PointerEvent | null = null;
-    let tilted: HTMLElement | null = null;
     let magnets: HTMLElement[] = [];
 
     const enabled = () => fine.matches && !reduce.matches;
@@ -30,31 +62,12 @@ export function MotionEffects() {
       magnets = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
     };
 
-    const resetTilt = (el: HTMLElement) => {
-      el.classList.remove("is-tilting");
-      el.style.removeProperty("--tilt-x");
-      el.style.removeProperty("--tilt-y");
-    };
     const resetMagnets = () => magnets.forEach((el) => (el.style.translate = ""));
 
     const update = () => {
       frame = 0;
       const e = last;
       if (!e) return;
-
-      const target = e.target instanceof Element ? e.target.closest<HTMLElement>(".case-frame") : null;
-      if (tilted && tilted !== target) resetTilt(tilted);
-      tilted = target;
-      if (target) {
-        const r = target.getBoundingClientRect();
-        const px = clamp((e.clientX - r.left) / r.width);
-        const py = clamp((e.clientY - r.top) / r.height);
-        target.classList.add("is-tilting");
-        target.style.setProperty("--tilt-x", `${((0.5 - py) * 2 * TILT).toFixed(2)}deg`);
-        target.style.setProperty("--tilt-y", `${((px - 0.5) * 2 * TILT).toFixed(2)}deg`);
-        target.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
-        target.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
-      }
 
       for (const el of magnets) {
         const r = el.getBoundingClientRect();
@@ -72,11 +85,7 @@ export function MotionEffects() {
       last = e;
       if (!frame) frame = requestAnimationFrame(update);
     };
-    const onLeave = () => {
-      if (tilted) resetTilt(tilted);
-      tilted = null;
-      resetMagnets();
-    };
+    const onLeave = () => resetMagnets();
     const onPreferenceChange = () => {
       if (!enabled()) onLeave();
     };

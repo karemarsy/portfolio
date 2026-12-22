@@ -32,6 +32,8 @@ export function ScrollCursor() {
     let tx = -100;
     let ty = -100;
     let shown = false;
+    // over elements with their own pointer effect (cards, the Index, the process stage) the ring steps aside
+    let off = false;
     let raf = 0;
     let hover: State = "idle";
     let lastScrollY = window.scrollY;
@@ -70,7 +72,7 @@ export function ScrollCursor() {
 
     const show = (on: boolean) => {
       shown = on;
-      root.classList.toggle("is-on", on);
+      root.classList.toggle("is-on", on && !off);
     };
 
     const onMove = (e: PointerEvent) => {
@@ -88,6 +90,11 @@ export function ScrollCursor() {
       const target = e.target instanceof Element ? e.target : null;
       if (!target) return;
       hover = target.closest("a, button, [role='button'], label") ? "link" : "idle";
+      const nowOff = Boolean(target.closest("[data-cursor-off]"));
+      if (nowOff !== off) {
+        off = nowOff;
+        root.classList.toggle("is-on", shown && !off);
+      }
       // Orange surfaces get a dark ring so it stays visible.
       root.classList.toggle("on-accent", Boolean(target.closest(".bg-accent, .slab-accent, .btn:not(.btn-ghost)")));
       wake();

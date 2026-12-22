@@ -389,7 +389,7 @@ export function ProcessScene() {
         <PhaseList current={cur} onPick={(k) => jump.current(k)} />
       </div>
 
-      <div className="proc-stage" aria-hidden="true">
+      <div className="proc-stage" aria-hidden="true" data-cursor-off>
         <Laptop zoomRef={zoomRef} laptopRef={laptopRef}>
           <div className="menubar">
             <b>AK</b>
