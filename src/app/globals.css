@@ -2345,3 +2345,91 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------
+   Case study pages
+   ------------------------------------------------------------------ */
+@layer components {
+  .case-study {
+    min-height: 100vh;
+    padding-top: 120px;
+  }
+  .back-link {
+    font-size: 15px;
+  }
+  .cs-head {
+    max-width: 900px;
+    margin: 48px 0 56px;
+  }
+  .cs-title {
+    margin-bottom: 26px;
+    font-size: clamp(64px, 9vw, 150px);
+  }
+  .cs-lede {
+    max-width: 40ch;
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+  .cs-draft {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 14px;
+    border: 1px dashed rgba(var(--accent-rgb), 0.6);
+    border-radius: 10px;
+    color: var(--accent);
+    font: 500 13px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .cs-hero img,
+  .cs-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+  .cs-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 80px;
+    margin: 80px 0;
+  }
+  .cs-body h2 {
+    margin-bottom: 18px;
+    font: 800 clamp(34px, 3.4vw, 52px) / 1 var(--font-display);
+  }
+  .cs-body p,
+  .cs-body li {
+    max-width: 52ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--on-dark-muted);
+  }
+  .cs-body ul {
+    padding-left: 1.1em;
+  }
+  .cs-body li + li {
+    margin-top: 8px;
+  }
+  .cs-decision + .cs-decision {
+    margin-top: 22px;
+  }
+  .cs-decision h3 {
+    margin-bottom: 6px;
+    color: var(--on-dark);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .cs-body .link-arrow {
+    margin-top: 22px;
+  }
+  .cs-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 0 0 120px;
+    list-style: none;
+  }
+  @media (max-width: 860px) {
+    .cs-body,
+    .cs-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+}
