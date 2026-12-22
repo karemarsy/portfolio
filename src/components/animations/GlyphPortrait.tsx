@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { buildGlyphSheet, RAMP } from "@/lib/glyphs";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { buildGlyphSheet, RAMP, typedCommand, vortexPoint } from "@/lib/glyphs";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const COLORS = {
   accent: "242,153,74",
@@ -13,8 +17,9 @@ type Tint = keyof typeof COLORS;
 
 /** Cursor pushes characters aside. */
 const MOUSE_REPEL = true;
-/** Characters drift apart as the hero scrolls away. */
-const SCROLL_SCATTER = true;
+/** Pointer tilt of the portrait, in degrees (Y, X). Off once the vortex starts. */
+const TILT_Y = 6;
+const TILT_X = 4;
 /** Glyphs crossing the first name line are dimmed so the name stays readable. */
 const NAME_DIM = 0.4;
 
@@ -35,9 +40,8 @@ type Cell = {
   oy: number;
   flicker: number;
   delay: number; // intro reveal delay in ms
-  ux: number; // unit vector away from the face centre
-  uy: number;
-  scatter: number;
+  spin: number; // turn (radians) on the way into the prompt cursor
+  fd: number; // when, in scroll-out progress, this glyph starts to fall
 };
 
 type Particle = { x: number; y: number; vx: number; vy: number; size: number; phase: number; speed: number };
@@ -88,6 +92,12 @@ export function GlyphPortrait({ src, label }: Props) {
     let idleFallback: ReturnType<typeof setTimeout> | undefined;
     // Area of the first name line, where crossing glyphs are dimmed.
     let nameRect = { left: 0, top: 0, right: 0, bottom: 0 };
+    // Scroll-out progress (0..1) and the prompt cursor the glyphs spiral into.
+    let fall = 0;
+    const target = { x: 0, y: 0 };
+    const prompt = hero.querySelector<HTMLElement>("#heroCmd");
+    const promptText = prompt?.querySelector<HTMLElement>(".hero-cmd-text") ?? null;
+    const promptCursor = prompt?.querySelector<HTMLElement>(".hero-cmd-cursor") ?? null;
 
     const img = new Image();
     img.decoding = "async";
@@ -136,8 +146,6 @@ export function GlyphPortrait({ src, label }: Props) {
       }
       const boxX = mobile ? (width - boxW) / 2 : width * 0.68 - boxW / 2;
       const boxY = height - boxH;
-      const centreX = boxX + boxW / 2;
-      const centreY = boxY + boxH * 0.35;
       const heroTop = hero.getBoundingClientRect().top;
       const heroLeft = hero.getBoundingClientRect().left;
       const firstLine = hero.querySelector<HTMLElement>(".name-line");
@@ -171,9 +179,7 @@ export function GlyphPortrait({ src, label }: Props) {
           const tint: Tint = jitter > 0.62 ? "accent" : jitter > 0.34 ? "cream" : "grey";
           const x = boxX + c * cellW;
           const y = boxY + r * cellH;
-          const dx = x - centreX;
-          const dy = y - centreY;
-          const dist = Math.hypot(dx, dy) || 1;
+          const dist = Math.hypot(c - cols / 2, r - rows * 0.35) * cellW;
           cells.push({
             x,
             y,
@@ -185,9 +191,8 @@ export function GlyphPortrait({ src, label }: Props) {
             oy: 0,
             flicker: 0,
             delay: Math.random() * 900 + dist * 0.6,
-            ux: dx / dist,
-            uy: dy / dist,
-            scatter: 0.6 + Math.random() * 0.8,
+            spin: (Math.random() < 0.5 ? -1 : 1) * (1.6 + Math.random() * 1.6),
+            fd: (1 - r / rows) * 0.3 + Math.random() * 0.25,
           });
         }
       }
@@ -221,7 +226,7 @@ export function GlyphPortrait({ src, label }: Props) {
           if (p.x < -4) p.x = width + 4;
           if (p.x > width + 4) p.x = -4;
         }
-        const a = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase));
+        const a = (0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase))) * (1 - fall);
         ctx.fillStyle = p.size > 2 ? PARTICLE_STYLE.white[Math.round(a * 20)] : PARTICLE_STYLE.cream[Math.round(a * 14)];
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size / 2 + 0.3, 0, Math.PI * 2);
@@ -231,12 +236,16 @@ export function GlyphPortrait({ src, label }: Props) {
       const gw = Math.ceil(cellW * atlasDpr);
       const gh = Math.ceil(cellH * atlasDpr);
       const elapsed = t - startTime;
-      const scroll = SCROLL_SCATTER ? Math.min(1, Math.max(0, window.scrollY / (height * 0.9))) : 0;
-      const scroll2 = scroll * scroll;
-      const fade = 1 - scroll * 0.85;
       const radius = mobile ? 70 : 110;
       const radius2 = radius * radius;
-      const repel = MOUSE_REPEL && !still;
+      const repel = MOUSE_REPEL && !still && fall < 0.02;
+      if (fall > 0 && promptCursor) {
+        const hr = hero!.getBoundingClientRect();
+        const cr = promptCursor.getBoundingClientRect();
+        target.x = cr.left - hr.left + cr.width / 2 - cellW / 2;
+        target.y = cr.top - hr.top + cr.height / 2 - cellH / 2;
+      }
+      let arriving = 0;
 
       for (const c of cells) {
         let g = c.g;
@@ -271,33 +280,55 @@ export function GlyphPortrait({ src, label }: Props) {
               boost = f;
             }
           }
-          if (scroll > 0) {
-            const k = scroll2 * (220 + 380 * c.scatter);
-            tx += c.ux * k;
-            ty += c.uy * k - scroll * 60;
-          }
           c.ox += (tx - c.ox) * 0.16;
           c.oy += (ty - c.oy) * 0.16;
         }
 
         const intro = still ? 1 : Math.min(1, (elapsed - c.delay) / 500);
-        const x = c.x + c.ox;
-        const y = c.y + c.oy;
+        let x = c.x + c.ox;
+        let y = c.y + c.oy;
+        let scale = 1;
+        let fallAlpha = 1;
+        let inVortex = false;
+        if (fall > 0) {
+          const v = vortexPoint({ x, y, spin: c.spin, fd: c.fd }, target, fall);
+          if (v.swallowed) continue;
+          inVortex = v.scale < 0.75;
+          if (v.alpha < 1) arriving++;
+          x = v.x;
+          y = v.y;
+          scale = v.scale;
+          fallAlpha = v.alpha;
+        }
         const overName = x > nameRect.left && x < nameRect.right && y > nameRect.top && y < nameRect.bottom;
         const a =
-          (0.06 + 0.94 * Math.pow(c.b, 0.8)) * (1 + c.flicker * 0.7 + boost * 0.9) * intro * fade * (overName ? NAME_DIM : 1);
+          (0.06 + 0.94 * Math.pow(c.b, 0.8)) *
+          (1 + c.flicker * 0.7 + boost * 0.9) *
+          intro *
+          fallAlpha *
+          (overName && !inVortex ? NAME_DIM : 1);
         let tint: Tint = c.tint;
         if (c.flicker > 0.85 && c.b > 0.55 && Math.random() < 0.25) {
           tint = "white";
           g = RAMP.length - 1;
         }
-        if (boost > 0.35) tint = "accent";
+        if (boost > 0.35 || inVortex) tint = "accent";
         const sheet = atlas[tint];
         if (!sheet) continue;
         ctx.globalAlpha = Math.min(1, a);
-        ctx.drawImage(sheet, g * gw, 0, gw, gh, x, y, gw / atlasDpr, gh / atlasDpr);
+        ctx.drawImage(sheet, g * gw, 0, gw, gh, x, y, (gw / atlasDpr) * scale, (gh / atlasDpr) * scale);
       }
       ctx.globalAlpha = 1;
+      if (promptCursor) promptCursor.style.setProperty("--glow", Math.min(1, arriving / 120).toFixed(2));
+    }
+
+    /** Types the command and shows the prompt as the hero scrolls out. */
+    function updatePrompt() {
+      if (!prompt || !promptText) return;
+      const text = typedCommand(fall);
+      if (promptText.textContent !== text) promptText.textContent = text;
+      prompt.style.opacity = String(Math.min(1, fall * 8));
+      prompt.classList.toggle("done", fall > 0.97);
     }
 
     function loop(t: number) {
@@ -328,6 +359,8 @@ export function GlyphPortrait({ src, label }: Props) {
       build();
       startTime = performance.now();
       render();
+      // On phones the hero grows to fit the portrait, so the scroll-out range must be re-measured.
+      ScrollTrigger.refresh();
       // The phone layout depends on the copy height, which can shift once web fonts load.
       document.fonts?.ready.then(() => {
         if (!disposed && mobile && built) {
@@ -352,6 +385,36 @@ export function GlyphPortrait({ src, label }: Props) {
       else window.addEventListener("load", onWindowLoad, { once: true });
     };
     img.src = src;
+
+    // Scroll-out drives the vortex; nothing pins, so the hero simply scrolls away.
+    const trigger = reduced
+      ? null
+      : ScrollTrigger.create({
+          trigger: hero,
+          start: "top top",
+          end: "bottom 55%",
+          scrub: 0.4,
+          onUpdate: (self) => {
+            fall = Math.min(1, self.progress * 1.1);
+            updatePrompt();
+          },
+        });
+
+    // A slight 3D tilt toward the pointer, with a mouse only, until the vortex starts.
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const tiltY = gsap.quickTo(canvas, "rotationY", { duration: 1.2, ease: "power3" });
+    const tiltX = gsap.quickTo(canvas, "rotationX", { duration: 1.2, ease: "power3" });
+    const onTilt = (e: PointerEvent) => {
+      if (reduced || !fine) return;
+      if (fall > 0.01) {
+        tiltY(0);
+        tiltX(0);
+        return;
+      }
+      tiltY((e.clientX / window.innerWidth - 0.5) * 2 * TILT_Y);
+      tiltX(-(e.clientY / window.innerHeight - 0.5) * 2 * TILT_X);
+    };
+    window.addEventListener("pointermove", onTilt, { passive: true });
 
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -405,6 +468,9 @@ export function GlyphPortrait({ src, label }: Props) {
       clearTimeout(resizeTimer);
       img.onload = null;
       observer.disconnect();
+      trigger?.kill();
+      window.removeEventListener("pointermove", onTilt);
+      gsap.killTweensOf(canvas);
       hero.removeEventListener("pointermove", onPointerMove);
       hero.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);

@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { GlyphPortrait } from "@/components/animations/GlyphPortrait";
+import { HeroPrompt } from "@/components/hero/HeroPrompt";
 import { RollLabel } from "@/components/ui/RollLabel";
 import { site } from "@/data/site";
 
@@ -40,6 +41,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <HeroPrompt />
     </section>
   );
 }

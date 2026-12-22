@@ -1953,3 +1953,58 @@
     transition: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Hero: the terminal line the portrait spirals into on scroll-out
+   ------------------------------------------------------------------ */
+@layer components {
+  .hero {
+    perspective: 1400px;
+  }
+  .hero-cmd {
+    position: absolute;
+    left: max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter)));
+    bottom: 78px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 clamp(15px, 1.25vw, 19px) / 1 ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--on-dark);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hero-cmd-path {
+    color: #7fb3a2;
+  }
+  .hero-cmd-dollar {
+    color: var(--accent);
+  }
+  .hero-cmd-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.15em;
+    margin-left: -6px;
+    background: var(--accent);
+    box-shadow: 0 0 calc(var(--glow, 0) * 28px) calc(var(--glow, 0) * 6px) rgba(242, 153, 74, 0.75);
+    animation: hero-cmd-blink 1s steps(1) infinite;
+  }
+  .hero-cmd-out {
+    margin-left: 14px;
+    color: rgba(233, 236, 234, 0.6);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+  .hero-cmd.done .hero-cmd-out {
+    opacity: 1;
+    transform: none;
+  }
+  @keyframes hero-cmd-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
