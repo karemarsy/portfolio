@@ -46,7 +46,7 @@
   color-scheme: dark;
 }
 
-/* Animatable spacing between the stack plates (scroll spreads them apart). */
+/* Animatable spacing between the stack layers (scroll spreads them apart). */
 @property --gap {
   syntax: "<length>";
   inherits: true;
@@ -823,84 +823,361 @@
     }
   }
 
-  /* ---------- Stack layers ---------- */
-  .band {
-    --off: 0px;
-    position: relative;
-    background: var(--basalt-2);
-    border: 1px solid var(--line-dark);
-    border-radius: 6px;
-    transform: translateX(var(--off));
-    transition:
-      transform 0.55s var(--ease),
-      background 0.3s,
-      border-color 0.3s;
+  /* ---------- Stack: tools as rock strata running through the jobs that used them ---------- */
+  .st {
+    --st-label: 150px;
+    --st-gap: 16px;
+    --st-line: rgba(233, 236, 234, 0.13);
+    --st-mono: 500 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  .band:nth-child(odd) {
-    --off: -14px;
+  .st-head,
+  .st-layer {
+    display: grid;
+    grid-template-columns: var(--st-label) minmax(0, 1fr);
+    column-gap: var(--st-gap);
+    align-items: center;
   }
-  .band:nth-child(even) {
-    --off: 14px;
+  .st-track {
+    display: grid;
+    grid-template-columns: var(--cols);
+    align-items: center;
+    min-width: 0;
   }
-  .band:hover,
-  .band.is-open {
-    transform: translateX(0);
-    border-color: rgba(var(--accent-rgb), 0.5);
+  .st-head {
+    align-items: end;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--st-line);
   }
-  .band.is-active {
-    background: var(--hill);
-    border-color: var(--hill-2);
-    transform: translateX(0) scale(1.015);
+  .st-axis-label,
+  .st-era-years,
+  .st-count,
+  .st-kicker,
+  .st-proof-label,
+  .st-legend,
+  .st-stats {
+    font: var(--st-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
   }
-  .band:has(.band-btn:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .band-btn {
-    all: unset;
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
+  .st-era {
+    min-width: 0;
+    padding: 4px 10px 2px;
+    border: 0;
+    border-left: 1px dashed var(--st-line);
+    background: none;
+    color: var(--on-dark);
+    text-align: left;
     cursor: pointer;
-    padding: 22px 26px;
   }
-  .band-name {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(28px, 2.6vw, 38px);
-    line-height: 1;
+  .st-era-title {
+    display: block;
+    overflow: hidden;
+    font: 500 15px/1.2 var(--font-body);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: color 0.2s;
   }
-  .band-tools em {
-    font-style: normal;
+  .st-era-years {
+    display: block;
+    margin-top: 5px;
+  }
+  .st-era:hover .st-era-title,
+  .st-era.is-lit .st-era-title,
+  .st-era[aria-pressed="true"] .st-era-title {
+    color: var(--accent);
+  }
+  .st-body {
+    position: relative;
+    padding: 10px 0;
+  }
+  .st-cols {
+    position: absolute;
+    inset: 0 0 0 calc(var(--st-label) + var(--st-gap));
+    display: grid;
+    grid-template-columns: var(--cols);
+    pointer-events: none;
+  }
+  .st-cols span {
+    border-left: 1px dashed var(--st-line);
+    transition: background-color 0.3s;
+  }
+  .st-cols span.is-lit {
+    background: rgba(var(--accent-rgb), 0.06);
+  }
+  .st-layers {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .st-layer {
+    width: 100%;
+    min-height: 32px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--on-dark);
+    text-align: left;
+    cursor: pointer;
+    transition: opacity 0.25s;
+  }
+  .st-name {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    font: 400 14px/1.2 var(--font-body);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .st-axis-label {
+    display: block;
+  }
+  .st-count {
+    flex: none;
+  }
+  .st-band {
+    height: var(--h);
+    margin: 0 3px;
+    border-radius: 999px;
+    background: rgba(var(--c), calc(0.5 + var(--w) * 0.4));
+    transform-origin: left center;
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .st-layer:hover .st-band,
+  .st-layer.is-lit .st-band {
+    background: rgb(var(--c));
+  }
+  .st-chart.has-focus .st-layer.is-lit .st-band {
+    box-shadow: 0 0 12px rgba(var(--c), 0.55);
+  }
+  .st-layer.is-dim {
+    opacity: 0.28;
+  }
+  .st-layer:hover .st-name,
+  .st-layer.is-lit .st-name,
+  .st-layer[aria-pressed="true"] .st-name {
+    color: var(--accent);
+  }
+  .st-chart:not(.has-focus) .st-layer .st-name {
     color: var(--on-dark);
   }
-  .tracer {
-    position: absolute;
-    right: -34px;
-    top: 0;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.18);
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      transform 0.55s var(--ease),
-      opacity 0.3s;
+  /* The first time the chart is seen, the layers settle in from the bottom up. */
+  .st-chart.is-armed:not(.is-in) .st-band {
+    transform: scaleX(0);
   }
-  .trace-log li {
-    display: flex;
-    gap: 12px;
-    animation: log-in 0.4s var(--ease);
+  .st-chart.is-in .st-band {
+    animation: st-grow 0.8s var(--ease) both;
+    animation-delay: calc(var(--i) * 35ms);
   }
-  @media (max-width: 860px) {
-    .band:nth-child(odd),
-    .band:nth-child(even) {
-      --off: 0px;
+  @keyframes st-grow {
+    from {
+      transform: scaleX(0);
     }
-    .tracer {
-      right: 8px;
+  }
+  .st-foot {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--st-line);
+  }
+  .st-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 0;
+  }
+  .st-key::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    margin-right: 8px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+  .st-key-group::before {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(var(--c));
+  }
+  .st-key-thin::before {
+    height: 2px;
+    background: rgba(233, 236, 234, 0.5);
+  }
+  .st-key-bold::before {
+    height: 6px;
+    background: rgba(233, 236, 234, 0.9);
+  }
+  .st-legend-weight {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--on-dark-muted);
+  }
+  .st-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: rgb(var(--c));
+    vertical-align: 1px;
+  }
+  .st-extras {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--on-dark-muted);
+  }
+
+  /* The proof card beside the chart (and, on phones, under an opened layer). */
+  .st-aside {
+    position: sticky;
+    top: 110px;
+  }
+  .st-card,
+  .st-inline {
+    border: 1px solid var(--st-line);
+    border-radius: 18px;
+    background: var(--basalt-2);
+    padding: 24px;
+  }
+  .st-card {
+    min-height: 300px;
+  }
+  .st-kicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .st-detail-title {
+    margin: 0 0 18px;
+    font: 500 clamp(30px, 2.8vw, 40px) / 1.02 var(--font-display);
+    color: var(--on-dark);
+  }
+  .st-proof {
+    margin-top: 18px;
+  }
+  .st-proof-label {
+    margin: 0 0 6px;
+    color: var(--accent);
+  }
+  .st-proof ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .st-proof li {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 9px 0;
+    border-top: 1px solid rgba(233, 236, 234, 0.09);
+    font-size: 15px;
+  }
+  .st-meta {
+    font-size: 13px;
+    color: var(--on-dark-muted);
+    text-align: right;
+  }
+  p.st-meta {
+    margin: 0;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .st-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+  }
+  .st-chips span {
+    padding: 4px 10px;
+    border: 1px solid rgba(233, 236, 234, 0.2);
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .st-howto {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--on-dark);
+  }
+  .st-stats {
+    display: flex;
+    gap: 28px;
+    margin: 26px 0 0;
+  }
+  .st-stats b {
+    display: block;
+    margin-bottom: 6px;
+    font: 500 34px/1 var(--font-display);
+    color: var(--on-dark);
+  }
+  .st-inline,
+  .st-card-narrow {
+    display: none;
+  }
+
+  /* Phones: narrower labels, and a layer's proof opens right under it. */
+  @media (max-width: 860px) {
+    .st {
+      --st-label: 104px;
+      --st-gap: 10px;
+    }
+    /* The name sits above its band, so the timeline gets the full width. */
+    .st-head,
+    .st-layer {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 6px;
+    }
+    .st-head .st-axis-label {
+      display: none;
+    }
+    .st-track,
+    .st-cols {
+      grid-template-columns: var(--cols-narrow);
+    }
+    .st-cols {
+      inset: 0;
+    }
+    .st-name {
+      justify-content: flex-start;
+      font-size: 13px;
+    }
+    .st-era {
+      padding: 4px 8px 2px;
+    }
+    .st-era-title {
+      font-size: 13px;
+      white-space: normal;
+    }
+    .st-era-years {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+    .st-layer {
+      padding: 6px 0;
+    }
+    .st-inline {
+      display: block;
+      margin: 6px 0 14px;
+      padding: 18px;
+    }
+    .st-aside {
+      position: static;
+    }
+    .st-card-wide {
+      display: none;
+    }
+    .st-card-narrow {
+      display: block;
+    }
+    .st-card {
+      min-height: 0;
     }
   }
 
@@ -988,61 +1265,6 @@
       background: var(--accent);
       border-color: var(--accent);
       transform: scale(1.15);
-    }
-  }
-
-  /* ---------- Stack plates (exploded layer view) ---------- */
-  .plates {
-    height: 270px;
-    margin: -10px 0 26px;
-    perspective: 1200px;
-    display: grid;
-    place-items: center;
-  }
-  .plates-stack {
-    position: relative;
-    width: min(230px, 64%);
-    aspect-ratio: 16 / 10;
-    transform-style: preserve-3d;
-    transform: translateY(18%) rotateX(58deg) rotateZ(-36deg);
-  }
-  .plate {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 9px 11px;
-    border-radius: 10px;
-    border: 1px solid rgba(var(--accent-rgb), 0.32);
-    background: rgba(39, 43, 47, 0.92);
-    color: var(--on-dark-muted);
-    font: 600 10px/1 var(--font-body);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: translateZ(calc(var(--i) * var(--gap)));
-    transition:
-      transform 0.5s var(--ease),
-      background 0.3s,
-      border-color 0.3s,
-      color 0.3s,
-      box-shadow 0.3s;
-  }
-  .plate.is-hover {
-    transform: translateZ(calc(var(--i) * var(--gap) + 14px));
-    border-color: var(--accent);
-    color: var(--on-dark);
-  }
-  .plate.is-active {
-    transform: translateZ(calc(var(--i) * var(--gap) + 10px));
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--basalt);
-    box-shadow: 0 0 44px rgba(var(--accent-rgb), 0.5);
-  }
-  @media (max-width: 860px) {
-    .plates {
-      height: 230px;
-      margin: -20px 0 16px;
     }
   }
 
@@ -1208,12 +1430,6 @@
       .case-shot.shot-center img {
         animation-name: shot-drift-center;
       }
-      /* Stack plates spread apart as the section scrolls in. */
-      .plates-stack {
-        animation: plates-spread linear both;
-        animation-timeline: view();
-        animation-range: entry 20% cover 45%;
-      }
       /* About notes rise in one after another. */
       .about-note {
         animation: note-rise linear both;
@@ -1346,14 +1562,6 @@
     translate: 0 -2.5%;
   }
 }
-@keyframes plates-spread {
-  from {
-    --gap: 3px;
-  }
-  to {
-    --gap: 20px;
-  }
-}
 @keyframes note-rise {
   from {
     opacity: 0;
@@ -1372,6 +1580,355 @@
 }
 
 /* ------------------------------------------------------------------
+   Projects wall (home section and /projects) and its project overlay
+   ------------------------------------------------------------------ */
+@layer components {
+  .wall-frame {
+    overflow: hidden;
+    background: #141618;
+  }
+  .wall-frame.is-page {
+    position: fixed;
+    inset: 0;
+  }
+  /* Section: the track gives the scroll room; the sticky holder pins the wall to the viewport meanwhile. */
+  .wall-track {
+    position: relative;
+  }
+  .wall-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 84px 0 20px;
+  }
+  .wall-frame.is-section {
+    position: relative;
+    height: 100%;
+    border-radius: clamp(16px, 2vw, 28px);
+    isolation: isolate;
+  }
+  .wall-count {
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .wall-count:empty {
+    display: none;
+  }
+  .wall-hint.is-gone {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .is-section .wall-hint {
+      display: none;
+    }
+  }
+  .wall {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* In a scrolling page, vertical swipes must still scroll the page on touch screens. */
+  .is-section .wall {
+    touch-action: pan-y;
+  }
+  .wall.is-dragging {
+    cursor: grabbing;
+  }
+  .wall-tile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--tw);
+    height: var(--th);
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--basalt-2);
+    color: var(--on-dark);
+    transform-origin: 0 0;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  /* Image layer that drifts towards the cursor inside its tile. */
+  .wall-img {
+    position: absolute;
+    inset: 0;
+  }
+  /* Hidden until the first frame places it, so tiles never flash at the top-left corner. */
+  .wall-tile:not([data-shown]) {
+    display: none;
+  }
+  .wall-tile img {
+    object-fit: cover;
+    object-position: top center;
+    pointer-events: none;
+  }
+  /* Bottom shade so the labels read on any screenshot. */
+  .wall-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(10, 11, 12, 0.78), rgba(10, 11, 12, 0) 48%);
+  }
+  /* Dimming set every frame by the lens (--dim), over the labels too. */
+  .wall-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #0b0c0d;
+    opacity: var(--dim, 0.5);
+  }
+  .wall-name {
+    position: absolute;
+    left: 18px;
+    bottom: 16px;
+    z-index: 2;
+    max-width: 50%;
+    font: 600 clamp(18px, 1.7vw, 24px) / 1.1 var(--font-body);
+    letter-spacing: -0.01em;
+  }
+  .wall-meta {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    z-index: 2;
+    max-width: 40%;
+    text-align: right;
+    font: 500 10.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+  }
+
+  .wall-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px var(--gutter);
+    color: var(--on-dark);
+  }
+  .wall-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .wall-bar > * {
+    pointer-events: auto;
+  }
+  .wall-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    background: rgba(30, 33, 36, 0.62);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--on-dark);
+    font: 600 14px/1 var(--font-body);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease),
+      opacity 0.6s var(--ease);
+  }
+  a.wall-pill:hover,
+  button.wall-pill:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--basalt);
+  }
+  .wall-dock {
+    position: absolute;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .wall-hint {
+    margin: 0;
+    color: var(--on-dark-muted);
+    pointer-events: none;
+  }
+  .wall-hint.is-gone {
+    opacity: 0;
+  }
+  /* Keyboard list of projects: hidden until a project button has focus. */
+  .wall-index {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    z-index: 25;
+  }
+  .wall-index ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .wall-index:not(:focus-within) {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* ---------- Overlay ---------- */
+  .wall-dialog {
+    width: 100%;
+    max-width: min(1040px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--on-dark);
+    overflow: visible;
+    outline: none;
+  }
+  .wall-dialog::backdrop {
+    background: rgba(10, 11, 12, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .wall-dialog[open] {
+    animation: wall-in 0.45s var(--ease);
+  }
+  @keyframes wall-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+  }
+  .wall-sheet {
+    --line: var(--line-dark);
+    position: relative;
+    display: grid;
+    gap: 28px;
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line-dark);
+    border-radius: 22px;
+    background: var(--basalt-2);
+  }
+  @media (min-width: 861px) {
+    .wall-sheet {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+  }
+  .wall-shot {
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--basalt-3);
+  }
+  .wall-shot img,
+  .wall-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wall-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    background: var(--basalt);
+    color: var(--on-dark);
+    cursor: pointer;
+  }
+  .wall-close:hover {
+    background: var(--accent);
+    color: var(--basalt);
+  }
+  .wall-eyebrow,
+  .wall-kind {
+    margin: 0;
+    font-size: 14px;
+    color: var(--on-dark-muted);
+  }
+  .wall-eyebrow strong {
+    color: var(--on-dark);
+  }
+  .wall-kind {
+    margin-top: 18px;
+  }
+  .wall-title {
+    margin: 6px 0 16px;
+    font-size: clamp(40px, 5vw, 64px);
+  }
+  .wall-desc {
+    margin: 0;
+    color: var(--on-dark-muted);
+    line-height: 1.6;
+  }
+  .wall-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  /* Screenshot switcher under the large screenshot. */
+  .wall-media {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .wall-thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px;
+    scrollbar-width: thin;
+  }
+  .wall-thumb {
+    display: block;
+    flex: none;
+    width: 84px;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--line-dark);
+    border-radius: 8px;
+    background: var(--basalt-3);
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .wall-thumb:hover,
+  .wall-thumb[aria-current="true"] {
+    opacity: 1;
+  }
+  .wall-thumb[aria-current="true"] {
+    border-color: var(--accent);
+  }
+}
+
+/* ------------------------------------------------------------------
    Reduced motion
    ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
@@ -1383,14 +1940,11 @@
   *::after {
     animation: none !important;
   }
-  .band,
   .role-co,
   .disclosure,
-  .tracer,
   .overlay,
   .nav,
   .case-shot img,
-  .plate,
   .timeline > li::before,
   [data-magnetic] {
     transition: none !important;

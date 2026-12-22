@@ -27,15 +27,15 @@ export function Hero() {
             ))}
           </h1>
           <p className="hero-lede">
-            I build <strong>software people trust with their money</strong>, from the interfaces they use to the systems
-            powering them. Ten years in, based in Kigali.
+            I build <strong>software people trust with their money</strong>: fintech and enterprise systems for financial and
+            public-sector clients, built end to end. Ten years in, now at ADFinance.
           </p>
           <div className="hero-actions">
             <a className="btn" href="#contact" data-magnetic>
               <RollLabel label="Start a conversation" arrow />
             </a>
             <a className="btn btn-ghost" href="#work">
-              <RollLabel label="See selected work" />
+              <RollLabel label="See the work" />
             </a>
           </div>
         </div>

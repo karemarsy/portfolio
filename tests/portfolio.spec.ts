@@ -81,7 +81,7 @@ test("experience entries expand and collapse", async ({ page }) => {
   await expect(octan).toHaveAttribute("aria-expanded", "false");
   await octan.click();
   await expect(octan).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByText("Managed and mentored the frontend team, ran code reviews")).toBeVisible();
+  await expect(page.getByText("Set frontend standards, ran code reviews and mentored junior developers")).toBeVisible();
   await octan.click();
   await expect(octan).toHaveAttribute("aria-expanded", "false");
 });
@@ -96,7 +96,7 @@ test("stack layers open and the payment trace runs every step", async ({ page })
   await page.getByRole("button", { name: "Trace a payment" }).click();
   const log = page.getByRole("list", { name: "Payment trace" }).getByRole("listitem");
   await expect(log).toHaveCount(8, { timeout: 6000 });
-  await expect(log.last()).toContainText("The confirmation appears on screen");
+  await expect(log.last()).toContainText("The customer sees the payment confirmed");
 });
 
 test("contact: mailto link, copy email and Kigali time", async ({ page, context, browserName }) => {

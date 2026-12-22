@@ -19,6 +19,8 @@ export type Project = {
   image?: ProjectImage;
   /** Second screenshot that cross-fades in on hover. */
   hoverImage?: ProjectImage;
+  /** More screenshots, shown on the project's page. */
+  gallery?: ProjectImage[];
   link?: { href: string; label: string };
 };
 
@@ -29,7 +31,7 @@ export type WorkGroup = {
 };
 
 export const workIntro =
-  "Financial systems at ADFinance, work I did independently, and client projects from my years at Octan Group.";
+  "Fifteen projects from ten years: the banking platform I work on today, products I built on my own, client work from my years leading frontend at Octan Group, and sites from my Upwork portfolio.";
 
 export const workGroups: WorkGroup[] = [
   {
@@ -39,10 +41,10 @@ export const workGroups: WorkGroup[] = [
       {
         slug: "adfinance",
         title: "ADFinance",
-        kind: "Fintech",
-        badge: "Professional",
+        kind: "Fintech, core banking",
+        badge: "Current role",
         description:
-          "ADFinance is a fintech building core banking, digital channels and regulator-ready reporting for institutions across East and West Africa. I build and maintain enterprise applications across its products, working with product managers, designers and QA throughout the development cycle.",
+          "Core banking, digital channels and regulator-ready reporting for financial institutions across East and West Africa. I build its systems end to end for financial and public-sector clients, including security-sensitive features such as encryption, access control and data protection.",
         tags: ["React", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Keycloak", "Docker", "AWS"],
         tone: "basalt",
         image: {
@@ -65,7 +67,7 @@ export const workGroups: WorkGroup[] = [
         kind: "Personal finance, mobile",
         badge: "Personal project",
         description:
-          "A private money app that tells you what you can spend today until payday, checks whether you can afford something, and tracks your savings goals. A rule-based coach answers questions about your spending and understands Kinyarwanda words. Everything stays on the phone.",
+          "A private money app built around three questions: how much can I spend today, can I afford this, and how close am I to my goal? A rule-based coach answers questions about your spending and understands everyday Kinyarwanda. Your data never leaves the phone.",
         tags: ["React", "Next.js", "Tailwind CSS"],
         tone: "hill",
         image: {
@@ -87,7 +89,7 @@ export const workGroups: WorkGroup[] = [
         kind: "Non-profit",
         badge: "Built for an NGO",
         description:
-          "A website for Jukar, a family-led initiative in Rwanda that helps children from families facing hardship, and children who have lost their parents, go to school and keep learning. It shares the mission, the work and the stories behind it, and gives supporters a clear way to help.",
+          "The website for Jukar, a family-led initiative in Rwanda that keeps orphaned children and children from struggling families in school. It tells the story behind the work and gives supporters a clear way to help.",
         tags: ["React", "Next.js", "Tailwind CSS"],
         tone: "accent",
         image: {
@@ -103,7 +105,7 @@ export const workGroups: WorkGroup[] = [
         kind: "E-commerce",
         badge: "Personal project",
         description:
-          "An online shop for supplements and skincare, built as a personal project. Each product has its own showcase with details and a price in Rwandan francs, and shoppers can browse by category and add items to their bag as they go.",
+          "An online shop for supplements and skincare, priced in Rwandan francs. Shoppers browse by category, open a product for its full details, and fill their bag as they go.",
         tags: ["React", "Next.js", "Tailwind CSS"],
         tone: "slate",
         image: {
@@ -125,8 +127,8 @@ export const workGroups: WorkGroup[] = [
         kind: "Education",
         badge: "Client work",
         description:
-          "An interactive peer-to-peer learning platform, with responsive interfaces and a modern frontend architecture. Dacade is now a read-only archive.",
-        tags: ["React", "Next.js"],
+          "A peer-to-peer learning platform where developers build decentralised apps, solve challenges and get feedback from other learners. I was one of its frontend developers, building features in Next.js and Vue.js. Dacade is now a read-only archive.",
+        tags: ["Next.js", "Vue.js", "React"],
         tone: "mist",
         image: {
           src: "/images/work/dacade.webp",
@@ -134,6 +136,19 @@ export const workGroups: WorkGroup[] = [
           width: 1400,
           height: 782,
         },
+        gallery: [
+          { src: "/images/work/dacade/01.webp", alt: "Dacade website, screen 1 of 10", width: 1600, height: 905 },
+          { src: "/images/work/dacade/02.webp", alt: "Dacade website, screen 2 of 10", width: 1600, height: 907 },
+          { src: "/images/work/dacade/03.webp", alt: "Dacade website, screen 3 of 10", width: 1600, height: 893 },
+          { src: "/images/work/dacade/04.webp", alt: "Dacade website, screen 4 of 10", width: 1600, height: 862 },
+          { src: "/images/work/dacade/05.webp", alt: "Dacade website, screen 5 of 10", width: 1600, height: 994 },
+          { src: "/images/work/dacade/06.webp", alt: "Dacade website, screen 6 of 10", width: 1600, height: 482 },
+          { src: "/images/work/dacade/07.webp", alt: "Dacade website, screen 7 of 10", width: 1600, height: 899 },
+          { src: "/images/work/dacade/08.webp", alt: "Dacade website, screen 8 of 10", width: 1600, height: 913 },
+          { src: "/images/work/dacade/09.webp", alt: "Dacade website, screen 9 of 10", width: 1600, height: 891 },
+          { src: "/images/work/dacade/10.webp", alt: "Dacade website, screen 10 of 10", width: 1600, height: 886 },
+        ],
+        link: { href: "https://dacade.org/", label: "Visit dacade.org" },
       },
       {
         slug: "rock-tech-lithium",
@@ -141,8 +156,8 @@ export const workGroups: WorkGroup[] = [
         kind: "Corporate web",
         badge: "Client work",
         description:
-          "Reworked the frontend architecture to cut page load times and make the site more responsive.",
-        tags: ["Frontend performance"],
+          "The corporate website for Rock Tech Lithium, a German-Canadian lithium hydroxide producer. I reworked its frontend architecture in Next.js and Tailwind CSS to cut page load times and make the site more responsive.",
+        tags: ["Next.js", "Tailwind CSS", "Frontend performance"],
         tone: "basalt",
         image: {
           src: "/images/work/rock-tech-lithium.webp",
@@ -150,6 +165,17 @@ export const workGroups: WorkGroup[] = [
           width: 1400,
           height: 794,
         },
+        gallery: [
+          { src: "/images/work/rock-tech-lithium/01.webp", alt: "Rock Tech Lithium website, screen 1 of 8", width: 1600, height: 902 },
+          { src: "/images/work/rock-tech-lithium/02.webp", alt: "Rock Tech Lithium website, screen 2 of 8", width: 1600, height: 900 },
+          { src: "/images/work/rock-tech-lithium/03.webp", alt: "Rock Tech Lithium website, screen 3 of 8", width: 1600, height: 906 },
+          { src: "/images/work/rock-tech-lithium/04.webp", alt: "Rock Tech Lithium website, screen 4 of 8", width: 1600, height: 913 },
+          { src: "/images/work/rock-tech-lithium/05.webp", alt: "Rock Tech Lithium website, screen 5 of 8", width: 1600, height: 904 },
+          { src: "/images/work/rock-tech-lithium/06.webp", alt: "Rock Tech Lithium website, screen 6 of 8", width: 1600, height: 903 },
+          { src: "/images/work/rock-tech-lithium/07.webp", alt: "Rock Tech Lithium website, screen 7 of 8", width: 1600, height: 904 },
+          { src: "/images/work/rock-tech-lithium/08.webp", alt: "Rock Tech Lithium website, screen 8 of 8", width: 1600, height: 905 },
+        ],
+        link: { href: "https://www.rocktechlithium.com/de", label: "Visit rocktechlithium.com" },
       },
       {
         slug: "folkdays",
@@ -157,7 +183,7 @@ export const workGroups: WorkGroup[] = [
         kind: "E-commerce",
         badge: "Client work",
         description:
-          "Built and maintained the Shopify store for this fair trade design brand, with custom integrations and performance work. Folkdays now sells through White Label Project’s store.",
+          "The Shopify store for Folkdays, a fair trade design brand. I built and maintained it, including custom integrations and performance work. Folkdays now sells through White Label Project’s store.",
         tags: ["Shopify", "Custom integrations"],
         tone: "accent",
         image: {
@@ -166,6 +192,186 @@ export const workGroups: WorkGroup[] = [
           width: 1400,
           height: 818,
         },
+        gallery: [
+          { src: "/images/work/folkdays/01.webp", alt: "Folkdays website, screen 1 of 8", width: 1600, height: 904 },
+          { src: "/images/work/folkdays/02.webp", alt: "Folkdays website, screen 2 of 8", width: 1600, height: 902 },
+          { src: "/images/work/folkdays/03.webp", alt: "Folkdays website, screen 3 of 8", width: 1600, height: 909 },
+          { src: "/images/work/folkdays/04.webp", alt: "Folkdays website, screen 4 of 8", width: 1600, height: 884 },
+          { src: "/images/work/folkdays/05.webp", alt: "Folkdays website, screen 5 of 8", width: 1600, height: 901 },
+          { src: "/images/work/folkdays/06.webp", alt: "Folkdays website, screen 6 of 8", width: 1600, height: 896 },
+          { src: "/images/work/folkdays/07.webp", alt: "Folkdays website, screen 7 of 8", width: 1600, height: 892 },
+          { src: "/images/work/folkdays/08.webp", alt: "Folkdays website, screen 8 of 8", width: 1600, height: 893 },
+        ],
+        link: { href: "https://folkdays.com/", label: "Visit folkdays.com" },
+      },
+    ],
+  },
+  {
+    title: "Upwork portfolio",
+    period: "Published February 2024",
+    projects: [
+      {
+        slug: "nature-meet",
+        title: "Nature Meet",
+        kind: "Outdoor trips",
+        badge: "Web project",
+        description:
+          "A platform for weekend outdoor trips around Berlin. People browse trips by destination and topic and join small groups led by trusted local guides, and guides can sign up to run trips of their own. Built with Next.js and Tailwind CSS.",
+        tags: ["Next.js", "JavaScript", "HTML", "Tailwind CSS"],
+        tone: "basalt",
+        image: { src: "/images/work/nature-meet/01.webp", alt: "Nature Meet homepage: hikers on a forest trail under the headline Nature is waiting for you", width: 1600, height: 901 },
+        gallery: [
+          { src: "/images/work/nature-meet/01.webp", alt: "Nature Meet website, screen 1 of 8", width: 1600, height: 901 },
+          { src: "/images/work/nature-meet/02.webp", alt: "Nature Meet website, screen 2 of 8", width: 1600, height: 902 },
+          { src: "/images/work/nature-meet/03.webp", alt: "Nature Meet website, screen 3 of 8", width: 1600, height: 899 },
+          { src: "/images/work/nature-meet/04.webp", alt: "Nature Meet website, screen 4 of 8", width: 1600, height: 898 },
+          { src: "/images/work/nature-meet/05.webp", alt: "Nature Meet website, screen 5 of 8", width: 1600, height: 902 },
+          { src: "/images/work/nature-meet/06.webp", alt: "Nature Meet website, screen 6 of 8", width: 1600, height: 889 },
+          { src: "/images/work/nature-meet/07.webp", alt: "Nature Meet website, screen 7 of 8", width: 1600, height: 811 },
+          { src: "/images/work/nature-meet/08.webp", alt: "Nature Meet website, screen 8 of 8", width: 1600, height: 896 },
+        ],
+      },
+      {
+        slug: "starting-a-revolution",
+        title: "Starting a Revolution",
+        kind: "Editorial",
+        badge: "Web project",
+        description:
+          "An editorial site, in German, on what women entrepreneurs can teach us about the future of work. It is built around eleven principles for running a company differently, with stories and interviews behind each one.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/starting-a-revolution/01.webp", alt: "Starting a Revolution homepage with its blue title lettering and a red and blue handshake illustration", width: 1600, height: 891 },
+        gallery: [
+          { src: "/images/work/starting-a-revolution/01.webp", alt: "Starting a Revolution website, screen 1 of 7", width: 1600, height: 891 },
+          { src: "/images/work/starting-a-revolution/02.webp", alt: "Starting a Revolution website, screen 2 of 7", width: 1600, height: 897 },
+          { src: "/images/work/starting-a-revolution/03.webp", alt: "Starting a Revolution website, screen 3 of 7", width: 1600, height: 855 },
+          { src: "/images/work/starting-a-revolution/04.webp", alt: "Starting a Revolution website, screen 4 of 7", width: 1600, height: 894 },
+          { src: "/images/work/starting-a-revolution/05.webp", alt: "Starting a Revolution website, screen 5 of 7", width: 1600, height: 896 },
+          { src: "/images/work/starting-a-revolution/06.webp", alt: "Starting a Revolution website, screen 6 of 7", width: 1600, height: 877 },
+          { src: "/images/work/starting-a-revolution/07.webp", alt: "Starting a Revolution website, screen 7 of 7", width: 1600, height: 904 },
+        ],
+        link: { href: "https://starting-a-revolution.com/", label: "Visit starting-a-revolution.com" },
+      },
+      {
+        slug: "neueux",
+        title: "Neueux",
+        kind: "Design library",
+        badge: "Web project",
+        description:
+          "A library of real screens from web3 products, such as the Gnosis Safe wallet, that designers can filter by category, with articles on the design problems the decentralised industry keeps running into.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/neueux/01.webp", alt: "Neueux screen gallery showing Gnosis Safe wallet screens", width: 1600, height: 903 },
+        gallery: [
+          { src: "/images/work/neueux/01.webp", alt: "Neueux website, screen 1 of 8", width: 1600, height: 903 },
+          { src: "/images/work/neueux/02.webp", alt: "Neueux website, screen 2 of 8", width: 1600, height: 892 },
+          { src: "/images/work/neueux/03.webp", alt: "Neueux website, screen 3 of 8", width: 1600, height: 888 },
+          { src: "/images/work/neueux/04.webp", alt: "Neueux website, screen 4 of 8", width: 1600, height: 893 },
+          { src: "/images/work/neueux/05.webp", alt: "Neueux website, screen 5 of 8", width: 1600, height: 899 },
+          { src: "/images/work/neueux/06.webp", alt: "Neueux website, screen 6 of 8", width: 1600, height: 912 },
+          { src: "/images/work/neueux/07.webp", alt: "Neueux website, screen 7 of 8", width: 1600, height: 896 },
+          { src: "/images/work/neueux/08.webp", alt: "Neueux website, screen 8 of 8", width: 1600, height: 909 },
+        ],
+        link: { href: "https://neueux.com/apps", label: "Visit neueux.com" },
+      },
+      {
+        slug: "klh-massschuhe",
+        title: "KLH Massschuhe",
+        kind: "E-commerce",
+        badge: "Web project",
+        description:
+          "The website and online shop for KLH Massschuhe, a Berlin workshop that makes shoes by hand, to measure. Large photography of the craft leads into the collection and the shop.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/klh-massschuhe/01.webp", alt: "KLH Massschuhe homepage: hands stitching a leather shoe under the KLH logo", width: 1600, height: 900 },
+        gallery: [
+          { src: "/images/work/klh-massschuhe/01.webp", alt: "KLH Massschuhe website, screen 1 of 7", width: 1600, height: 900 },
+          { src: "/images/work/klh-massschuhe/02.webp", alt: "KLH Massschuhe website, screen 2 of 7", width: 1600, height: 882 },
+          { src: "/images/work/klh-massschuhe/03.webp", alt: "KLH Massschuhe website, screen 3 of 7", width: 1600, height: 901 },
+          { src: "/images/work/klh-massschuhe/04.webp", alt: "KLH Massschuhe website, screen 4 of 7", width: 1600, height: 900 },
+          { src: "/images/work/klh-massschuhe/05.webp", alt: "KLH Massschuhe website, screen 5 of 7", width: 1600, height: 895 },
+          { src: "/images/work/klh-massschuhe/06.webp", alt: "KLH Massschuhe website, screen 6 of 7", width: 1600, height: 902 },
+          { src: "/images/work/klh-massschuhe/07.webp", alt: "KLH Massschuhe website, screen 7 of 7", width: 1600, height: 906 },
+        ],
+        link: { href: "https://klh-massschuhe.com/", label: "Visit klh-massschuhe.com" },
+      },
+      {
+        slug: "ried-berlin",
+        title: "Ried Berlin",
+        kind: "Corporate web",
+        badge: "Web project",
+        description:
+          "The website for Ried, a Berlin growth consultancy that partners with founders to turn ideas into businesses. A bold, simple site that sets out who they are, their services and the clients they work with.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/ried-berlin/01.webp", alt: "Ried Berlin homepage: We are Ried, a Berlin based growth consultancy, on a blue background", width: 1600, height: 895 },
+        gallery: [
+          { src: "/images/work/ried-berlin/01.webp", alt: "Ried Berlin website, screen 1 of 6", width: 1600, height: 895 },
+          { src: "/images/work/ried-berlin/02.webp", alt: "Ried Berlin website, screen 2 of 6", width: 1600, height: 900 },
+          { src: "/images/work/ried-berlin/03.webp", alt: "Ried Berlin website, screen 3 of 6", width: 1600, height: 902 },
+          { src: "/images/work/ried-berlin/04.webp", alt: "Ried Berlin website, screen 4 of 6", width: 1600, height: 879 },
+          { src: "/images/work/ried-berlin/05.webp", alt: "Ried Berlin website, screen 5 of 6", width: 1600, height: 902 },
+          { src: "/images/work/ried-berlin/06.webp", alt: "Ried Berlin website, screen 6 of 6", width: 1600, height: 909 },
+        ],
+        link: { href: "https://www.ried-berlin.com/", label: "Visit ried-berlin.com" },
+      },
+      {
+        slug: "gromatzki",
+        title: "Gromatzki",
+        kind: "Photography portfolio",
+        badge: "Web project",
+        description:
+          "The portfolio site of Tobias Gromatzki, a photographer in Germany. His commissioned and personal work fills a full-bleed grid that lets the pictures do the talking.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/gromatzki/01.webp", alt: "Tobias Gromatzki photography site with a grid of portrait and car photos", width: 1600, height: 899 },
+        gallery: [
+          { src: "/images/work/gromatzki/01.webp", alt: "Gromatzki website, screen 1 of 2", width: 1600, height: 899 },
+          { src: "/images/work/gromatzki/02.webp", alt: "Gromatzki website, screen 2 of 2", width: 1600, height: 900 },
+        ],
+        link: { href: "https://gromatzki.com/", label: "Visit gromatzki.com" },
+      },
+      {
+        slug: "schutzkodex",
+        title: "Schutzkodex",
+        kind: "News and media",
+        badge: "Web project",
+        description:
+          "The website for the Schutzkodex, a code that German media houses sign to protect their journalists, put into practice by outlets including Der Spiegel, Die Zeit and dpa. It explains the code, who it helps and how newsrooms can join.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/schutzkodex/01.webp", alt: "Schutzkodex homepage: a code for media houses to protect journalists", width: 1600, height: 897 },
+        gallery: [
+          { src: "/images/work/schutzkodex/01.webp", alt: "Schutzkodex website, screen 1 of 7", width: 1600, height: 897 },
+          { src: "/images/work/schutzkodex/02.webp", alt: "Schutzkodex website, screen 2 of 7", width: 1600, height: 910 },
+          { src: "/images/work/schutzkodex/03.webp", alt: "Schutzkodex website, screen 3 of 7", width: 1600, height: 1025 },
+          { src: "/images/work/schutzkodex/04.webp", alt: "Schutzkodex website, screen 4 of 7", width: 1600, height: 899 },
+          { src: "/images/work/schutzkodex/05.webp", alt: "Schutzkodex website, screen 5 of 7", width: 1600, height: 903 },
+          { src: "/images/work/schutzkodex/06.webp", alt: "Schutzkodex website, screen 6 of 7", width: 1600, height: 897 },
+          { src: "/images/work/schutzkodex/07.webp", alt: "Schutzkodex website, screen 7 of 7", width: 1600, height: 895 },
+        ],
+        link: { href: "https://schutzkodex.de/", label: "Visit schutzkodex.de" },
+      },
+      {
+        slug: "betahills",
+        title: "Betahills",
+        kind: "Software testing",
+        badge: "Web project",
+        description:
+          "The website for Betahills, a software testing company founded in Berlin that works with a team of women testers in Rwanda. It covers their manual and automated testing for web, mobile and desktop apps, their process, case studies and the impact of their work.",
+        tags: [],
+        tone: "basalt",
+        image: { src: "/images/work/betahills/01.webp", alt: "Betahills homepage: We do software testing for flawless products, with a purpose", width: 1600, height: 902 },
+        gallery: [
+          { src: "/images/work/betahills/01.webp", alt: "Betahills website, screen 1 of 7", width: 1600, height: 902 },
+          { src: "/images/work/betahills/02.webp", alt: "Betahills website, screen 2 of 7", width: 1600, height: 899 },
+          { src: "/images/work/betahills/03.webp", alt: "Betahills website, screen 3 of 7", width: 1600, height: 1000 },
+          { src: "/images/work/betahills/04.webp", alt: "Betahills website, screen 4 of 7", width: 1600, height: 901 },
+          { src: "/images/work/betahills/05.webp", alt: "Betahills website, screen 5 of 7", width: 1600, height: 897 },
+          { src: "/images/work/betahills/06.webp", alt: "Betahills website, screen 6 of 7", width: 1600, height: 902 },
+          { src: "/images/work/betahills/07.webp", alt: "Betahills website, screen 7 of 7", width: 1600, height: 897 },
+        ],
+        link: { href: "https://betahills.com/", label: "Visit betahills.com" },
       },
     ],
   },

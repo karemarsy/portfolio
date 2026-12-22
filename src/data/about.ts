@@ -1,20 +1,20 @@
 export const aboutStatement =
-  "For ten years I’ve built software for people who need it to just work. I spent most of them leading frontend teams for clients across Europe and Africa. Today I build financial and enterprise systems in Kigali, from the screen down to the database.";
+  "I started in frontend and grew into full-stack work: APIs, access control, databases and the cloud. For nine years I led the frontend team at Octan Group, a company I co-founded. Today I build fintech and enterprise systems end to end in Kigali.";
 
 /** Words (lowercased, letters only) tinted in the accent colour once revealed. */
-export const aboutHighlights = ["work", "financial", "enterprise", "database"];
+export const aboutHighlights = ["fullstack", "cofounded", "fintech", "enterprise"];
 
 export const aboutNotes = [
   {
     title: "How I work",
-    body: "Clean architecture, clear APIs, tests that earn their keep, and code reviews that teach. I care about how a system holds up a year after launch.",
+    body: "I care about software that stays reliable long after launch, and about teams that get better through code review and mentoring. Clean architecture, clear APIs and tests that earn their keep.",
   },
   {
     title: "Teaching",
-    body: "I mentor new developers through The Gym software development trainee program and Ojemba Young Developers, and I led and mentored the frontend team at Octan Group.",
+    body: "I mentor new developers through The Gym’s software development trainee program and Ojemba Young Developers. At Octan Group I set the frontend standards, ran code reviews and mentored junior developers.",
   },
   {
     title: "Languages",
-    body: "I work in English and French, and also speak Kinyarwanda and Swahili. Based in Kigali and open to remote work.",
+    body: "I work in English, French and Kinyarwanda, and also speak Swahili. Based in Kigali, open to remote work and to relocating for the right opportunity.",
   },
 ];

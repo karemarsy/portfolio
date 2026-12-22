@@ -18,8 +18,8 @@ export function Contact() {
           Let’s build the whole thing.
         </h2>
         <p className="mt-[34px] mb-12 max-w-[42ch] text-[clamp(18px,1.6vw,22px)]">
-          I’m open to senior full stack roles, remote or in Kigali, and to software projects with teams who care about
-          the details. Email is the quickest way to reach me.
+          I’m open to senior full-stack and backend roles, remote or in Kigali, and to relocating for the right
+          opportunity. Email is the quickest way to reach me.
         </p>
         <div className="flex flex-wrap items-center gap-x-[26px] gap-y-[18px] border-y-[1.5px] border-basalt py-[30px]">
           <a className="email-link" href={`mailto:${site.email}`} data-magnetic>

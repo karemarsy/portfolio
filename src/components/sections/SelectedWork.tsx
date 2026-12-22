@@ -1,20 +1,14 @@
-import { DeckMotion } from "@/components/effects/DeckMotion";
-import { ProjectDeckCard } from "@/components/ui/ProjectCard";
+import { ProjectWall } from "@/components/projects/ProjectWall";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { workGroups, workIntro } from "@/data/projects";
-
-const entries = workGroups.flatMap((group) => group.projects.map((project) => ({ group, project })));
+import { workIntro } from "@/data/projects";
+import { projectEntries } from "@/lib/projects";
 
 export function SelectedWork() {
   return (
     <section className="section sheet bg-paper text-ink" id="work" aria-labelledby="work-title">
       <div className="wrap">
         <SectionHeading id="work-title" title="Selected work" intro={workIntro} />
-        <DeckMotion>
-          {entries.map(({ group, project }, i) => (
-            <ProjectDeckCard key={project.slug} project={project} group={group} index={i + 1} total={entries.length} />
-          ))}
-        </DeckMotion>
+        <ProjectWall entries={projectEntries} variant="section" />
       </div>
     </section>
   );
