@@ -55,25 +55,27 @@ export function ScrollMarker() {
       const secs = SECTIONS.map((id) => document.getElementById(id));
       const work = secs[0];
       if (!work) return;
+      // Read every measurement first, then write: a write followed by a read forces a layout each frame.
       const y = window.scrollY;
       const vh = window.innerHeight;
       const start = work.offsetTop - vh * 0.5;
       const end = document.documentElement.scrollHeight - vh;
-      const p = Math.min(1, Math.max(0, (y - start) / Math.max(1, end - start)));
-      el.classList.toggle("on", y > work.offsetTop - vh * 0.6);
-      eased += (el.clientHeight * p - eased) * (reduced ? 1 : 0.12);
-      fill.style.height = `${eased}px`;
-      car.style.transform = `translateY(${eased}px)`;
-      read.style.transform = `translateY(${-p * 100}%) rotate(180deg)`;
-      if (Math.abs(y - lastY) > 2) {
-        dir = y > lastY ? "▼" : "▲";
-        lastY = y;
-      }
+      const trackH = el.clientHeight;
       // the section whose top has passed the middle of the screen
       let k = 0;
       for (let i = 0; i < secs.length; i++) {
         const s = secs[i];
         if (s && s.getBoundingClientRect().top < vh * 0.5) k = i;
+      }
+      const p = Math.min(1, Math.max(0, (y - start) / Math.max(1, end - start)));
+      el.classList.toggle("on", y > work.offsetTop - vh * 0.6);
+      eased += (trackH * p - eased) * (reduced ? 1 : 0.12);
+      fill.style.transform = `scaleY(${trackH ? eased / trackH : 0})`;
+      car.style.transform = `translateY(${eased}px)`;
+      read.style.transform = `translateY(${-p * 100}%) rotate(180deg)`;
+      if (Math.abs(y - lastY) > 2) {
+        dir = y > lastY ? "▼" : "▲";
+        lastY = y;
       }
       const current: Section = SECTIONS[k];
       const label = current === "career" ? scenes.career : current === "build" ? scenes.build : PLAIN[current]!;

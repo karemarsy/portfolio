@@ -137,8 +137,11 @@ export function ScrollCursor() {
       </svg>
       <svg className="cursor-mouse" width="20" height="28" viewBox="0 0 20 28" fill="none">
         <rect x="1.5" y="1.5" width="17" height="25" rx="8.5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+      {/* The arrow is its own box over the mouse so its nudge runs on the compositor (an animated
+          SVG path makes the browser lay out again every frame). */}
+      <svg className="cursor-arrow" width="20" height="28" viewBox="0 0 20 28" fill="none">
         <path
-          className="cursor-chevron"
           d="M10 9.5v8M6.75 14.5 10 17.75l3.25-3.25"
           stroke="currentColor"
           strokeWidth="1.8"

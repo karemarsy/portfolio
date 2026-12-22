@@ -72,3 +72,41 @@ test("resizing mid-scene keeps the laptop inside the viewport", async ({ page })
     expect(overflow, `overflow at ${size.width}`).toBeLessThanOrEqual(0);
   }
 });
+
+test("on a phone each chapter window fits between the menu bar and the time bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await page.waitForLoadState("load");
+  for (const f of [0.3, 0.45, 0.6, 0.75]) {
+    await scrollCareer(page, f);
+    await page.waitForTimeout(1500); // let the scrubbed scene catch up
+    const r = await page.evaluate(() => {
+      const box = (el: Element | null) => el!.getBoundingClientRect();
+      const front = [...document.querySelectorAll("#career .win")].filter(
+        (w) => getComputedStyle(w).visibility === "visible" && +getComputedStyle(w).opacity > 0.9 && !w.classList.contains("back"),
+      );
+      const top = box(document.querySelector("#career .menubar")).bottom;
+      const bottom = box(document.querySelector("#career .tline")).top;
+      return front.map((w) => ({ id: w.getAttribute("data-id") ?? w.className, top: box(w).top - top, bottom: bottom - box(w).bottom }));
+    });
+    for (const w of r) {
+      expect(w.top, `${w.id} top at ${f}`).toBeGreaterThanOrEqual(-1);
+      expect(w.bottom, `${w.id} bottom at ${f}`).toBeGreaterThanOrEqual(-1);
+    }
+  }
+});
+
+test("dock apps show a focus ring when reached by keyboard", async ({ page, isMobile }) => {
+  test.skip(isMobile, "keyboard pass on desktop");
+  const first = page.locator("#career .dapp").first();
+  for (let i = 0; i < 80; i++) {
+    await page.keyboard.press("Tab");
+    if (await first.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(first).toBeFocused();
+  const ring = await first.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0;
+  });
+  expect(ring).toBe(true);
+});
