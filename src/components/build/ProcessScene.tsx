@@ -59,7 +59,23 @@ export function ProcessScene() {
       const reduced = prefersReducedMotion();
 
       const fitP = () => Math.min((stage.clientWidth * 0.8) / 1100, (stage.clientHeight * 0.7) / 708);
-      const yP = () => -(lap.offsetHeight / 2) * (1 - fitP()) - 50 * fitP();
+      const phone = window.matchMedia("(max-width: 860px)");
+      // on a phone the tilted laptop reads low in its box: lift it so it looks centred in the room under the text
+      const yP = () => -(lap.offsetHeight / 2) * (1 - fitP()) - (phone.matches ? 127 : 50) * fitP();
+      // On a phone the text sits above the laptop and grows or shrinks with the step. Give the stage the room
+      // under the tallest step's text, so the laptop never covers the text and sits centred in what is left.
+      const side = q(".proc-side")[0] as HTMLElement;
+      const room = () => {
+        stage.style.top = stage.style.height = "";
+        if (!phone.matches) return;
+        list.classList.add("measure"); // every step open at once, for one read
+        const items = [...list.children] as HTMLElement[];
+        const heights = items.map((li) => li.offsetHeight);
+        const textBottom = side.offsetTop + side.offsetHeight - heights.reduce((a, b) => a + b, 0) + Math.max(...heights);
+        list.classList.remove("measure");
+        stage.style.top = `${Math.ceil(textBottom + 12)}px`;
+        stage.style.height = "auto";
+      };
 
       // Read every element's transform before the timeline writes anything (see primeTransforms):
       // otherwise building it lays the page out again for each tween, most of a second on a phone.
@@ -93,6 +109,7 @@ export function ProcessScene() {
           defaults: { ease: "power2.out" },
           onUpdate: () => follow(),
         });
+        room();
         // arrive: the laptop swings in at an angle, sized to the stage (re-measured on refresh)
         const arrive = gsap.fromTo(
           zoomEl,
@@ -370,6 +387,7 @@ export function ProcessScene() {
             self.getTween()?.progress(1);
             tl.progress(self.progress);
             // only the arrival depends on the stage size: re-measure that one tween, not all of them
+            room();
             arrive.invalidate().render(arrive.totalTime(), true, true);
             follow(); // ScrollTrigger may have moved the timeline silently, without onUpdate
           },

@@ -78,3 +78,31 @@ test("on a phone with reduced motion every phase can be read", async ({ page, is
   await expect(texts).toHaveCount(4);
   for (let i = 0; i < 4; i++) await expect(texts.nth(i)).toBeVisible();
 });
+
+test("on a phone the laptop sits in the room under the text, not over it and not with a gap below", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a phone layout: on a wide screen the text and laptop sit side by side");
+  for (const size of [
+    { width: 412, height: 839 },
+    { width: 375, height: 568 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.reload();
+    await page.waitForLoadState("load");
+    for (const f of [0.1, 0.35, 0.6, 0.85]) {
+      await scrollBuild(page, f);
+      await page.waitForTimeout(1500); // let the scrubbed scene catch up
+      const r = await page.evaluate(() => {
+        const parts = [...document.querySelectorAll("#build .laptop, #build .laptop *")]
+          .map((e) => e.getBoundingClientRect())
+          .filter((b) => b.height > 0);
+        const text = document.querySelector("#build .proc-side")!.getBoundingClientRect().bottom;
+        const top = Math.min(...parts.map((b) => b.top));
+        const bottom = Math.max(...parts.map((b) => b.bottom));
+        return { above: top - text, below: window.innerHeight - bottom };
+      });
+      const at = `${size.width}x${size.height} at ${f}: ${Math.round(r.above)} above, ${Math.round(r.below)} below`;
+      expect(r.above, `laptop under the text, ${at}`).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(r.below - r.above), `balanced, ${at}`).toBeLessThan(size.height * 0.08);
+    }
+  }
+});

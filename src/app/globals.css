@@ -1963,6 +1963,7 @@
   .phases li.on button{color:var(--mist)}
   .pd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--ease),opacity .4s}
   .pd > div{overflow:hidden}
+  .phases.measure li{display:block!important}.phases.measure .pd{grid-template-rows:1fr;transition:none}
   .phases li.on .pd{grid-template-rows:1fr;opacity:1}
   .pd p{font-size:14.5px;line-height:1.55;color:var(--on-dark-muted);padding:0 0 6px 32px;max-width:38ch}
   .pd small{display:block;padding:0 0 10px 32px;font:500 11.5px/1.4 var(--font-mono);color:var(--accent);letter-spacing:.03em}
