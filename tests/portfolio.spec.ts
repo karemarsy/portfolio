@@ -131,3 +131,15 @@ test("cursor ring follows the mouse and turns into a scroll indicator", async ({
   await page.mouse.move(box.x + box.width / 2, Math.max(5, box.y - 60));
   await expect(cursor).toHaveClass(/is-on/);
 });
+
+test("every page is served with the basic browser protection headers", async ({ request }) => {
+  for (const path of ["/", "/projects", "/projects/adfinance", "/does-not-exist"]) {
+    const h = (await request.get(path)).headers();
+    expect(h["x-content-type-options"], path).toBe("nosniff");
+    expect(h["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
+    // nobody may show the site inside a frame on their own page (clickjacking)
+    expect(h["x-frame-options"], path).toBe("DENY");
+    expect(h["content-security-policy"], path).toBe("frame-ancestors 'none'");
+    expect(h["permissions-policy"], path).toContain("camera=()");
+  }
+});

@@ -292,7 +292,6 @@ export const workGroups: WorkGroup[] = [
           { src: "/images/work/folkdays/07.webp", alt: "Folkdays website, screen 7 of 8", width: 1600, height: 892 },
           { src: "/images/work/folkdays/08.webp", alt: "Folkdays website, screen 8 of 8", width: 1600, height: 893 },
         ],
-        link: { href: "https://folkdays.com/", label: "Visit folkdays.com" },
       },
       {
         slug: "nature-meet",
@@ -334,7 +333,6 @@ export const workGroups: WorkGroup[] = [
           { src: "/images/work/starting-a-revolution/06.webp", alt: "Starting a Revolution website, screen 6 of 7", width: 1600, height: 877 },
           { src: "/images/work/starting-a-revolution/07.webp", alt: "Starting a Revolution website, screen 7 of 7", width: 1600, height: 904 },
         ],
-        link: { href: "https://starting-a-revolution.com/", label: "Visit starting-a-revolution.com" },
       },
       {
         slug: "neueux",

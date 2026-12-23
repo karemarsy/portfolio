@@ -22,10 +22,12 @@ type Props = {
   /** When given, non-featured rows are buttons that open the project; otherwise they link to /projects. */
   onOpen?: (slug: string) => void;
   title?: string;
+  /** Heading level of the title: h3 under the home page's section heading, h2 under a page's h1. */
+  as?: "h2" | "h3";
 };
 
 /** A compact list of projects. With a mouse, the hovered row's screenshot follows the cursor. */
-export function WorkIndex({ entries, start = 1, onOpen, title = "Index" }: Props) {
+export function WorkIndex({ entries, start = 1, onOpen, title = "Index", as: Heading = "h3" }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const previewImg = useRef<HTMLImageElement>(null);
@@ -87,9 +89,9 @@ export function WorkIndex({ entries, start = 1, onOpen, title = "Index" }: Props
 
   return (
     <div className="index" id="index" ref={root} data-cursor-off>
-      <h3>
+      <Heading className="index-title">
         {title} <small>{entries.length} more projects</small>
-      </h3>
+      </Heading>
       <ol className="rows">
         {entries.map(({ project, group }, i) => {
           const img = project.gallery?.[0]?.src ?? project.image?.src;

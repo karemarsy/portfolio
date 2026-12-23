@@ -1284,7 +1284,7 @@
   .index {
     margin-top: 40px;
   }
-  .index h3 {
+  .index .index-title {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -1292,7 +1292,7 @@
     font: 600 40px/1.05 var(--font-display);
     letter-spacing: -0.03em;
   }
-  .index h3 small {
+  .index .index-title small {
     font: 400 13px/1 var(--font-mono);
     letter-spacing: 0;
     text-transform: none;
@@ -1770,8 +1770,8 @@
   .link-arrow{display:inline-flex;gap:12px;align-items:center;font-weight:500;font-size:16px;border-bottom:1.5px solid var(--accent);padding-bottom:6px}
   
   .index{margin-top:40px}
-  .index h3{font:600 40px/1.05 var(--font-display);margin-bottom:26px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing: -0.03em}
-  .index h3 small{font:400 13px/1 var(--font-mono);letter-spacing:0;color:var(--on-dark-muted);text-transform: none}
+  .index .index-title{font:600 40px/1.05 var(--font-display);margin-bottom:26px;display:flex;justify-content:space-between;align-items:baseline;letter-spacing: -0.03em}
+  .index .index-title small{font:400 13px/1 var(--font-mono);letter-spacing:0;color:var(--on-dark-muted);text-transform: none}
   .row{display:grid;grid-template-columns:60px 1.4fr 1fr 1fr 40px;align-items:center;min-height:76px;border-top:1px solid var(--line);font-size:17px;transition:color .3s,padding .5s var(--ease)}
   .row:last-child{border-bottom:1px solid var(--line)}
   .row .n{font:500 12px/1 var(--font-mono);color:var(--on-dark-muted)}

@@ -58,3 +58,10 @@ test("no project states the unsourced 40–60% figure", () => {
 test("the ADFinance card shows my own visual, not the company's marketing homepage", () => {
   expect(projectBySlug("adfinance")?.image?.src).not.toBe("/images/work/adfinance.png");
 });
+
+test("no project links to a site that is gone or now belongs to someone else", () => {
+  // folkdays.com no longer loads; starting-a-revolution.com now redirects to another business
+  const gone = ["folkdays.com", "starting-a-revolution.com"];
+  const links = workGroups.flatMap((g) => g.projects.map((p) => p.link?.href ?? ""));
+  for (const host of gone) expect(links.filter((h) => h.includes(host)), host).toEqual([]);
+});

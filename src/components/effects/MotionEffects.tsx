@@ -25,7 +25,7 @@ function entrances() {
     // triggers only after all the writes: one layout of the page instead of one per entrance.
     primeTransforms([
       ...heads.flatMap(([, lines]) => [...lines]),
-      ...document.querySelectorAll("#index h3, #index .row, #build .phases li"),
+      ...document.querySelectorAll("#index .index-title, #index .row, #build .phases li"),
     ]);
     const pending: [gsap.core.Tween, ScrollTrigger.Vars][] = [];
     const enter = (targets: gsap.TweenTarget, vars: gsap.TweenVars, when: ScrollTrigger.Vars) =>
@@ -35,7 +35,7 @@ function entrances() {
     });
     if (document.getElementById("index"))
       enter(
-        "#index h3, #index .row",
+        "#index .index-title, #index .row",
         { y: 24, opacity: 0, duration: 0.7, stagger: 0.04, ease: "power3.out" },
         { trigger: "#index", start: "top 80%" },
       );

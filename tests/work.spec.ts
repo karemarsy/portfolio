@@ -41,3 +41,12 @@ test("index titles keep the row colour (the process panels' code colours stay in
   ]);
   expect(titleColor).toBe(rowColor);
 });
+
+test("the projects page headings go down one level at a time", async ({ page }) => {
+  await page.goto("/projects");
+  const levels = await page.evaluate(() =>
+    [...document.querySelectorAll("main h1, main h2, main h3, main h4")].map((h) => Number(h.tagName[1])),
+  );
+  expect(levels[0]).toBe(1);
+  for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1], `heading ${i + 1}`).toBeLessThanOrEqual(1);
+});

@@ -45,3 +45,8 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local working files, kept out of the public repo
+/strata-*.png
+/docs/superpowers/
+/AGENTS.md
