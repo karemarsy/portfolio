@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { navItems, site } from "@/data/site";
+import { lockScroll } from "@/lib/motion/SmoothScroll";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -17,8 +18,7 @@ export function MobileMenu({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return;
     closeRef.current?.focus();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -42,7 +42,7 @@ export function MobileMenu({ open, onClose }: Props) {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = overflow;
+      unlock();
     };
   }, [open, onClose]);
 
@@ -64,6 +64,7 @@ export function MobileMenu({ open, onClose }: Props) {
       aria-modal="true"
       aria-label="Menu"
       inert={!open}
+      data-lenis-prevent
     >
       <div className="flex items-center justify-between">
         <span className="brand">{site.shortName}</span>

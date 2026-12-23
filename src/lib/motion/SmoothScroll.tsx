@@ -15,6 +15,22 @@ export function getLenis(): Lenis | null {
   return lenis;
 }
 
+/**
+ * Keep the page still while a panel or menu covers it: Lenis pauses (it would otherwise keep
+ * scrolling the page under the cover) and the page itself cannot scroll. Returns the undo.
+ * Mark the cover `data-lenis-prevent` so its own content can still scroll.
+ */
+export function lockScroll(): () => void {
+  const html = document.documentElement;
+  const { overflow } = html.style;
+  html.style.overflow = "hidden";
+  lenis?.stop();
+  return () => {
+    html.style.overflow = overflow;
+    lenis?.start();
+  };
+}
+
 /** Jumps longer than this many screens fade out and back in instead of gliding. */
 const LONG_JUMP = 1.5;
 

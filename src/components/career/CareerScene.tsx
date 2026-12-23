@@ -144,15 +144,24 @@ export function CareerScene() {
         apps.forEach((x) => x.classList.toggle("sel", x === b));
         paint();
       };
-      apps.forEach((b) => {
-        if (!touch) {
-          on(b, "pointerenter", () => pick(b));
-          on(b, "pointerleave", () => pick(null));
-        }
-        on(b, "focus", () => pick(b));
-        on(b, "blur", () => pick(null));
-        on(b, "click", () => pick(picked === b ? null : b));
-      });
+      // On a phone the icons are too small to tap (16 across the screen), and the windows and the
+      // Experience list already say where each tool was used: the dock only lights up with the scroll.
+      const dockEl = apps[0]?.parentElement;
+      const lookOnly = touch && window.matchMedia("(max-width: 860px)").matches;
+      if (dockEl && lookOnly) {
+        dockEl.inert = true;
+        offs.push(() => (dockEl.inert = false));
+      }
+      if (!lookOnly)
+        apps.forEach((b) => {
+          if (!touch) {
+            on(b, "pointerenter", () => pick(b));
+            on(b, "pointerleave", () => pick(null));
+          }
+          on(b, "focus", () => pick(b));
+          on(b, "blur", () => pick(null));
+          on(b, "click", () => pick(picked === b ? null : b));
+        });
 
       function unzoom(instant = false) {
         if (!zoomed) return;
@@ -263,8 +272,7 @@ export function CareerScene() {
       // Tabbing into the dock while the lid is still closed would focus buttons nobody can see:
       // move the scene on to the open laptop first.
       const OPEN = 2.2;
-      const dockEl = apps[0]?.parentElement;
-      if (dockEl)
+      if (dockEl && !lookOnly)
         on(dockEl, "focusin", () => {
           if (tl.time() >= OPEN) return;
           const y = st.start + (OPEN / tl.duration()) * (st.end - st.start);

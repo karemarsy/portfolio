@@ -123,3 +123,35 @@ test("a dock app reached by keyboard is not hidden behind the boot screen", asyn
   // still find the button on the closed lid).
   await expect(page.locator("#career .boot")).toHaveCSS("visibility", "hidden", { timeout: 8000 });
 });
+
+test("on a phone the dock is look-only: it lights up with the scroll but takes no taps or focus", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "phones only; a mouse can aim at the dock");
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  const dock = page.locator("#career .dock");
+  await expect
+    .poll(() => dock.evaluate((el) => (el as HTMLElement).inert))
+    .toBe(true);
+  // nothing in the dock can take focus, so a screen reader or keyboard skips it
+  expect(
+    await page
+      .locator("#career .dapp")
+      .first()
+      .evaluate((el) => {
+        (el as HTMLElement).focus();
+        return el === document.activeElement;
+      }),
+  ).toBe(false);
+  // it still lights the tools of the chapter on screen as the page scrolls
+  const st = await page.evaluate(() => {
+    const s = document.getElementById("career")!;
+    return [s.getBoundingClientRect().top + window.scrollY, s.offsetHeight];
+  });
+  await page.evaluate((y) => window.scrollTo(0, y), st[0] + st[1] * 0.6);
+  await expect
+    .poll(() => page.locator("#career .dapp.on").count(), { timeout: 8000 })
+    .toBeGreaterThan(0);
+});

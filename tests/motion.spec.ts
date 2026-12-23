@@ -121,3 +121,48 @@ test("a long jump to Contact fades out, moves behind the cover and fades back in
   await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.querySelector(".jump-curtain")!).opacity))).toBe(0);
   await expect(page).toHaveURL(/#contact$/);
 });
+
+const wheelAt = async (page: import("@playwright/test").Page, x: number, y: number, times = 6) => {
+  await page.mouse.move(x, y);
+  for (let i = 0; i < times; i++) {
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(40);
+  }
+  await page.waitForTimeout(900);
+};
+
+test("the page behind an open project panel stays put, and scrolls again once it closes", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a wheel needs a mouse");
+  await page.goto("/projects");
+  await page.waitForLoadState("load");
+  await page.waitForTimeout(1200);
+  const row = page.locator("#index button").first();
+  await row.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  await row.click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  const sheet = (await page.locator(".wall-sheet").boundingBox())!;
+  const before = await page.evaluate(() => window.scrollY);
+  await wheelAt(page, sheet.x + sheet.width / 2, sheet.y + sheet.height / 2);
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(2);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await wheelAt(page, 700, 450);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 100);
+});
+
+test("the page behind the open menu stays put, and scrolls again once it closes", async ({ page, isMobile }) => {
+  test.skip(isMobile, "a wheel needs a mouse: a narrow desktop window shows the menu");
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  await page.waitForTimeout(1200);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.locator("#mobile-menu")).toHaveClass(/is-open/);
+  const before = await page.evaluate(() => window.scrollY);
+  await wheelAt(page, 400, 500);
+  expect(Math.abs((await page.evaluate(() => window.scrollY)) - before)).toBeLessThan(2);
+  await page.keyboard.press("Escape");
+  await wheelAt(page, 400, 500);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 100);
+});

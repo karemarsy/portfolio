@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Tags } from "@/components/ui/Tags";
+import { lockScroll } from "@/lib/motion/SmoothScroll";
 import type { ProjectEntry } from "@/lib/projects";
 
 type Props = {
@@ -21,11 +22,16 @@ export function ProjectOverlay({ entry, onClose }: Props) {
     if (!entry && dialog.open) dialog.close();
   }, [entry]);
 
+  // the page behind the panel stays where it was
+  const isOpen = entry !== null;
+  useEffect(() => (isOpen ? lockScroll() : undefined), [isOpen]);
+
   return (
     <dialog
       ref={ref}
       className="wall-dialog"
       aria-labelledby="wall-dialog-title"
+      data-lenis-prevent
       onClose={onClose}
       // A click on the backdrop lands on the dialog element itself.
       onClick={(event) => event.target === ref.current && ref.current.close()}
