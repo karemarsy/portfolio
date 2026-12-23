@@ -106,3 +106,21 @@ test("on a phone the laptop sits in the room under the text, not over it and not
     }
   }
 });
+
+test("on a short phone like the iPhone SE the laptop is still big enough to read", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a phone layout");
+  await page.setViewportSize({ width: 375, height: 568 });
+  await page.reload();
+  await page.waitForLoadState("load");
+  for (const f of [0.1, 0.6]) {
+    await scrollBuild(page, f);
+    await page.waitForTimeout(1500); // let the scrubbed scene catch up
+    const h = await page.evaluate(() => {
+      const parts = [...document.querySelectorAll("#build .laptop, #build .laptop *")]
+        .map((e) => e.getBoundingClientRect())
+        .filter((b) => b.height > 0);
+      return Math.max(...parts.map((b) => b.bottom)) - Math.min(...parts.map((b) => b.top));
+    });
+    expect(h, `laptop height at ${f}`).toBeGreaterThanOrEqual(150);
+  }
+});

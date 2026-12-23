@@ -58,8 +58,10 @@ export function ProcessScene() {
       const P = (k: number, s: string) => panels[k].querySelectorAll(s);
       const reduced = prefersReducedMotion();
 
-      const fitP = () => Math.min((stage.clientWidth * 0.8) / 1100, (stage.clientHeight * 0.7) / 708);
       const phone = window.matchMedia("(max-width: 860px)");
+      // on a phone the stage is only the room under the text, so the laptop may fill more of its height
+      const fitP = () =>
+        Math.min((stage.clientWidth * 0.8) / 1100, (stage.clientHeight * (phone.matches ? 0.8 : 0.7)) / 708);
       // on a phone the tilted laptop reads low in its box: lift it so it looks centred in the room under the text
       const yP = () => -(lap.offsetHeight / 2) * (1 - fitP()) - (phone.matches ? 127 : 50) * fitP();
       // On a phone the text sits above the laptop and grows or shrinks with the step. Give the stage the room
