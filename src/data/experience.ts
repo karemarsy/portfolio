@@ -18,7 +18,7 @@ export const roles: Role[] = [
     company: "ADFinance Rwanda",
     title: "Senior Software Engineer, Kigali",
     summary:
-      "I build fintech and enterprise systems end to end for financial institutions and public-sector clients, reducing manual processing time by 40–60%.",
+      "I work across the stack on fintech and enterprise systems for financial institutions and public-sector clients.",
     bullets: [
       "Build and maintain full-stack applications with React, Next.js, NestJS, Prisma and PostgreSQL",
       "Design secure REST APIs and third-party integrations, with authentication and role-based access control in Keycloak",

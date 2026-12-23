@@ -13,7 +13,6 @@ const GROUP_LABEL: Record<string, string> = {
   "At ADFinance": "ADFinance",
   "Independent work": "Independent",
   "Client work at Octan Group": "Octan Group",
-  "Upwork portfolio": "Upwork",
 };
 
 type Props = {

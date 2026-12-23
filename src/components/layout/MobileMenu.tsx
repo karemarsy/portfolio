@@ -70,7 +70,7 @@ export function MobileMenu({ open, onClose }: Props) {
         <button
           ref={closeRef}
           type="button"
-          className="min-h-11 cursor-pointer text-[15px] font-semibold"
+          className="min-h-11 cursor-pointer text-[15px] font-medium"
           onClick={() => onClose(true)}
         >
           Close

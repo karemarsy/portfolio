@@ -3,7 +3,7 @@ import { WorkIndex } from "@/components/work/WorkIndex";
 import { featuredProjects, indexProjects } from "@/lib/projects";
 
 export const workIntro =
-  "Four projects that show how I work, from the core banking platform I build today to products I made on my own. Each one opens into the story: the problem, what I owned and what changed.";
+  "Four projects that show how I work, from the core banking platform I work on today to products I made on my own. Each one opens into the story: the problem, what I owned and what changed.";
 
 export function SelectedWork() {
   const featured = featuredProjects();

@@ -4,20 +4,34 @@ import { site } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
+// Manrope for headings, DM Sans for reading and interface text, IBM Plex Mono for metadata.
+// Self-hosted Latin subsets; the sans faces get metric-matched fallbacks so nothing shifts on load.
 const display = localFont({
-  src: "./fonts/BigShouldersDisplay.woff2",
-  weight: "100 900",
+  src: "./fonts/Manrope.woff2",
+  weight: "200 800",
   display: "swap",
   variable: "--font-display-face",
-  fallback: ["Arial Narrow", "Helvetica Neue", "Arial", "sans-serif"],
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const body = localFont({
-  src: "./fonts/HankenGrotesk.woff2",
-  weight: "100 900",
+  src: "./fonts/DMSans.woff2",
+  weight: "100 1000",
   display: "swap",
   variable: "--font-body-face",
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
+const mono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-400.woff2", weight: "400" },
+    { path: "./fonts/IBMPlexMono-500.woff2", weight: "500" },
+    { path: "./fonts/IBMPlexMono-600.woff2", weight: "600" },
+  ],
+  display: "swap",
+  variable: "--font-mono-face",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
 });
 
 export const metadata: Metadata = {
@@ -69,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // React hydrates. This suppresses only those elements' own attribute mismatches, not their children's.
     <html
       lang="en"
-      className={`${display.variable} ${body.variable}`}
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>{children}</body>

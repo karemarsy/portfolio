@@ -37,6 +37,14 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
           <p className="eyebrow f-kind">{project.card?.eyebrow ?? project.kind}</p>
           <h1 className="display cs-title">{project.title}</h1>
           {project.card && <p className="f-outcome cs-lede">{project.card.outcome}</p>}
+          <dl className="cs-facts">
+            {study.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
           {study.draft && (
             <p className="cs-draft" role="note">
               Draft: Arsene is still checking this story and its numbers.
@@ -56,6 +64,15 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
           </figure>
         )}
         <div className="cs-body">
+          <section aria-labelledby="cs-overview">
+            <h2 id="cs-overview">Overview</h2>
+            <p>{study.overview}</p>
+            {study.confidential && (
+              <p className="cs-note" role="note">
+                {study.confidential}
+              </p>
+            )}
+          </section>
           <section aria-labelledby="cs-problem">
             <h2 id="cs-problem">The problem</h2>
             <p>{study.problem}</p>
@@ -68,6 +85,34 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
               ))}
             </ul>
           </section>
+          <section aria-labelledby="cs-how">
+            <h2 id="cs-how">How it works</h2>
+            <ol>
+              {study.architecture.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </section>
+          <section aria-labelledby="cs-stack">
+            <h2 id="cs-stack">Stack and why</h2>
+            <dl className="cs-stack">
+              {study.stack.map((tool) => (
+                <div key={tool.name}>
+                  <dt>{tool.name}</dt>
+                  <dd>{tool.why}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section aria-labelledby="cs-hard">
+            <h2 id="cs-hard">The hard parts</h2>
+            {study.challenges.map((c) => (
+              <div className="cs-decision" key={c.title}>
+                <h3>{c.title}</h3>
+                <p>{c.detail}</p>
+              </div>
+            ))}
+          </section>
           <section aria-labelledby="cs-decisions">
             <h2 id="cs-decisions">Key decisions</h2>
             {study.decisions.map((d) => (
@@ -79,13 +124,25 @@ export default async function CaseStudyPage(props: PageProps<"/projects/[slug]">
           </section>
           <section aria-labelledby="cs-outcome">
             <h2 id="cs-outcome">Outcome</h2>
-            <p>{study.outcome}</p>
+            <ul>
+              {study.results.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
             {project.link && (
               <a className="link-arrow" href={project.link.href} target="_blank" rel="noopener noreferrer">
                 {project.link.label} <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
+          </section>
+          <section aria-labelledby="cs-learned">
+            <h2 id="cs-learned">What I learned</h2>
+            <ul>
+              {study.lessons.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
           </section>
         </div>
         {shots.length > 1 && (

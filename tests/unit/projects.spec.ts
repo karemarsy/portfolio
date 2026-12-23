@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { featuredProjects, indexProjects, projectBySlug } from "../../src/lib/projects";
+import { workGroups } from "../../src/data/projects";
 
 const FEATURED = ["adfinance", "personal-finance-assistant", "jukar", "rock-tech-lithium"];
 
@@ -23,7 +24,37 @@ test("every featured project has a card and a case study", () => {
   }
 });
 
+test("every case study tells the whole story", () => {
+  for (const p of featuredProjects()) {
+    const s = p.caseStudy!;
+    const work = s.facts.find((f) => f.label === "Work")?.value;
+    expect(work, p.slug).toMatch(/Professional|Personal project|client/);
+    expect(s.overview, p.slug).toBeTruthy();
+    expect(s.architecture.length, p.slug).toBeGreaterThanOrEqual(2);
+    for (const t of s.stack) expect(t.why, `${p.slug} ${t.name}`).toBeTruthy();
+    expect(s.challenges.length, p.slug).toBeGreaterThanOrEqual(2);
+    expect(s.results.length, p.slug).toBeGreaterThanOrEqual(1);
+    expect(s.lessons.length, p.slug).toBeGreaterThanOrEqual(2);
+  }
+});
+
+test("the employer case study says what stays confidential", () => {
+  expect(projectBySlug("adfinance")?.caseStudy?.confidential).toBeTruthy();
+});
+
 test("unknown slugs find nothing", () => {
   expect(projectBySlug("nope")).toBeUndefined();
   expect(projectBySlug("jukar")?.title).toBe("Jukar");
+});
+
+test("no case study is still marked as a draft", () => {
+  for (const p of featuredProjects()) expect(p.caseStudy?.draft, p.slug).toBe(false);
+});
+
+test("no project states the unsourced 40–60% figure", () => {
+  expect(JSON.stringify(workGroups)).not.toMatch(/40[–-]60/);
+});
+
+test("the ADFinance card shows my own visual, not the company's marketing homepage", () => {
+  expect(projectBySlug("adfinance")?.image?.src).not.toBe("/images/work/adfinance.png");
 });

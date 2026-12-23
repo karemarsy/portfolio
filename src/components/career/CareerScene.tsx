@@ -29,7 +29,7 @@ const MARKER: Record<Focus, string> = {
 };
 
 /**
- * Ten years on one laptop: it opens and boots as you scroll, each chapter opens as a window in
+ * Since 2016, on one laptop: it opens and boots as you scroll, each chapter opens as a window in
  * order, the dock's apps are the tools, and the time bar shows each chapter at its real length.
  * Reduced motion: the open laptop with all three windows side by side, no pinning.
  */
@@ -284,10 +284,10 @@ export function CareerScene() {
           Career · 2016 → now
         </p>
         <h2 className="display" id="career-title">
-          Ten years on one laptop
+          Since 2016, on one laptop
         </h2>
         <p>
-          Nine years building Octan Group, a year working online, and now fintech at ADFinance. Each chapter opens as a
+          Nine years building Octan Group, a year freelancing, and now fintech at ADFinance. Each chapter opens as a
           window; the apps in the dock are my tools.
         </p>
       </div>
@@ -296,7 +296,7 @@ export function CareerScene() {
           <div className="boot" aria-hidden="true">
             <b>A. KAREMA</b>
             <i />
-            <small>Loading ten years…</small>
+            <small>Loading since 2016…</small>
           </div>
           <div className="menubar" aria-hidden="true">
             <b>AK</b>

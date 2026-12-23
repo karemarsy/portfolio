@@ -7,7 +7,7 @@ export const site = {
   email: "karemarsy@gmail.com",
   title: "Arsene Karema — Senior Full Stack Engineer, Kigali",
   description:
-    "Arsene Karema is a senior full stack engineer in Kigali, Rwanda, building fintech and enterprise systems end to end.",
+    "Senior full-stack engineer in Kigali, Rwanda, building fintech and enterprise systems, from APIs and databases to the interface, for clients in Africa and Europe.",
   links: {
     linkedin: { label: "karema-arsene", href: "https://www.linkedin.com/in/karema-arsene/" },
     github: { label: "karemarsy", href: "https://github.com/karemarsy" },

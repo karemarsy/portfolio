@@ -4,7 +4,7 @@ import type { Chapter } from "@/data/career";
 const TILE = ["#2f5d50", "#f2994a", "#93abff", "#c9b98f", "#6fd0b8"];
 const JOBS = [
   { m: "Ju", c: "#6fd0b8", name: "Jukar", text: "For a non-profit keeping children in school" },
-  { m: "Pf", c: "#f3e6c6", name: "Personal Finance Assistant", text: "A private budgeting app, my own product" },
+  { m: "Pf", c: "#f3e6c6", name: "Personal Finance Assistant", text: "A private budgeting app, a personal project" },
   { m: "Gl", c: "#93abff", name: "Glowell", text: "An online shop" },
 ];
 
@@ -65,8 +65,8 @@ function Body({ chapter }: { chapter: Chapter }) {
           <p className="role">{chapter.role}</p>
           <div className="fin">
             <div className="kpi">
-              <b>40–60%</b>
-              <span>less manual processing</span>
+              <b>Security</b>
+              <span>encryption and access control</span>
             </div>
             <svg viewBox="0 0 300 70" aria-hidden="true">
               <defs>

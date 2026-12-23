@@ -84,7 +84,7 @@ export function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            className="min-h-11 cursor-pointer px-1 text-[15px] font-semibold wide:hidden"
+            className="min-h-11 cursor-pointer px-1 text-[15px] font-medium wide:hidden"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen(true)}

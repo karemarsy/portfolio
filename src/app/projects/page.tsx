@@ -6,7 +6,7 @@ import { projectEntries } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: `Projects — ${site.name}`,
-  description: `Selected projects by ${site.name}: fintech, personal products and client work, from ten years of building software.`,
+  description: `Selected projects by ${site.name}: fintech, personal products and client work, built since 2016.`,
   alternates: { canonical: "/projects" },
 };
 

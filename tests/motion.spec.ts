@@ -47,8 +47,8 @@ test("a scene set up while already scrolled into it shows the right moment", asy
     );
   // the browser restores this position on reload, before the scenes are set up
   for (const [id, f, check] of [
-    // 0.58 sits mid-phase (t ≈ 6.2 of 5.6–6.8), so a phone restoring the scroll a little off still lands in it
-    ["build", 0.58, () => expect(page.locator('#build li:has(button[aria-current="step"])')).toContainText("Secure it")],
+    // 0.58 sits mid-screen (t ≈ 6.2 of 5.6–6.8, the security screen of step 3), so a phone restoring the scroll a little off still lands in it
+    ["build", 0.58, () => expect(page.locator('#build li:has(button[aria-current="step"])')).toContainText("Secure and test it")],
     ["career", 1, () => expect(page.locator("#allcard")).toBeVisible()],
   ] as const) {
     const y = await at(id, f);

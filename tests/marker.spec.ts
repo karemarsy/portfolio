@@ -63,5 +63,5 @@ test("deep link lands in the right state", async ({ page, isMobile }) => {
   await page.waitForTimeout(300);
   await page.reload();
   await page.waitForLoadState("load");
-  await expect(page.locator('#build button[aria-current="step"]')).toHaveText(/Model the data/, { timeout: 8000 });
+  await expect(page.locator('#build button[aria-current="step"]')).toHaveText(/Build the foundation/, { timeout: 8000 });
 });

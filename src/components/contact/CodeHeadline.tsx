@@ -65,8 +65,8 @@ export function CodeHeadline() {
       cv.style.width = `${W}px`;
       cv.style.height = `${H}px`;
       const mobile = window.innerWidth < 760;
-      const step = mobile ? 5 : 7;
-      fs = mobile ? 7 : 10;
+      const step = mobile ? 4 : 7;
+      fs = mobile ? 6 : 10;
       // draw the real heading offscreen, one colour per line, and sample it
       const off = document.createElement("canvas");
       off.width = W;
@@ -76,7 +76,9 @@ export function CodeHeadline() {
       const cs = getComputedStyle(heading);
       const size = parseFloat(cs.fontSize);
       const lh = parseFloat(cs.lineHeight) || size * 0.9;
-      ox.font = `800 ${size}px ${cs.fontFamily}`;
+      // sample the heading exactly as the page sets it: same face, weight and tracking
+      ox.font = `${cs.fontWeight} ${size}px ${cs.fontFamily}`;
+      if ("letterSpacing" in ox && cs.letterSpacing !== "normal") ox.letterSpacing = cs.letterSpacing;
       ox.textBaseline = "alphabetic";
       ox.fillStyle = "#f00";
       ox.fillText("Let’s build", 0, lh * 0.82);
@@ -107,13 +109,16 @@ export function CodeHeadline() {
       stage.classList.add("is-live");
     }
 
+    // the code characters use the site's monospace (IBM Plex Mono), resolved from its token
+    const mono =
+      getComputedStyle(document.documentElement).getPropertyValue("--font-mono").trim() || "ui-monospace, monospace";
     const ease = (t: number) => 1 - Math.pow(1 - t, 3);
     function frame() {
       raf = 0;
       if (!visible || !ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      ctx.font = `600 ${fs}px ui-monospace, Menlo, monospace`;
+      ctx.font = `500 ${fs}px ${mono}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       let col = "";

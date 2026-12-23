@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="906" viewBox="0 0 1400 906">
+  <title>How the systems I work on at ADFinance fit together: a Next.js web app, a NestJS API, PostgreSQL with Prisma, Keycloak for sign-in and roles, all shipped with Docker and CI/CD to AWS</title>
+  <defs>
+    <radialGradient id="glow" cx="70%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#F2994A" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#F2994A" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#F2994A"/>
+    </marker>
+    <style>
+      .m{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+      .s{font-family:"Helvetica Neue",Arial,sans-serif}
+      .box{fill:#25292D;stroke:#3A3F45;stroke-width:2}
+      .hot{fill:#2B2621;stroke:#F2994A;stroke-width:2}
+      .lab{font-size:20px;fill:#A7AFB6;letter-spacing:.04em}
+      .ttl{font-size:38px;fill:#E9ECEA;font-weight:600}
+      .sub{font-size:22px;fill:#A7AFB6}
+      .ln{stroke:#F2994A;stroke-width:3;fill:none}
+      .dash{stroke:#5B6168;stroke-width:2;stroke-dasharray:8 8;fill:none}
+    </style>
+  </defs>
+  <rect width="1400" height="906" fill="#1A1D20"/>
+  <rect width="1400" height="906" fill="url(#glow)"/>
+  <!-- content kept to the middle: the card zooms and shifts the image, and chips sit on its corners -->
+  <g transform="translate(700 453) scale(0.76) translate(-700 -453)">
+  <text x="80" y="104" class="m lab">FINTECH · CORE BANKING · PUBLIC STACK</text>
+  <text x="80" y="156" class="s" font-size="44" fill="#E9ECEA" font-weight="600">How a request flows</text>
+
+  <!-- Keycloak above the API -->
+  <rect x="540" y="230" width="320" height="130" rx="18" class="box"/>
+  <text x="572" y="276" class="m lab">IDENTITY</text>
+  <text x="572" y="320" class="s ttl">Keycloak</text>
+  <text x="572" y="348" class="s sub">sign-in and roles</text>
+  <path d="M700 360 V430" class="dash"/>
+
+  <!-- Main row -->
+  <rect x="80" y="440" width="340" height="170" rx="18" class="box"/>
+  <text x="112" y="490" class="m lab">WEB APP</text>
+  <text x="112" y="540" class="s ttl">Next.js · React</text>
+  <text x="112" y="578" class="s sub">what people work in</text>
+
+  <rect x="530" y="440" width="340" height="170" rx="18" class="hot"/>
+  <text x="562" y="490" class="m lab" fill="#F2994A">API</text>
+  <text x="562" y="540" class="s ttl">NestJS</text>
+  <text x="562" y="578" class="s sub">typed REST, business rules</text>
+
+  <rect x="980" y="440" width="340" height="170" rx="18" class="box"/>
+  <text x="1012" y="490" class="m lab">DATA</text>
+  <text x="1012" y="540" class="s ttl">PostgreSQL</text>
+  <text x="1012" y="578" class="s sub">through Prisma</text>
+
+  <path d="M420 525 H520" class="ln" marker-end="url(#ar)"/>
+  <path d="M870 525 H970" class="ln" marker-end="url(#ar)"/>
+
+  <!-- Encryption under data -->
+  <path d="M1150 610 V660" class="dash"/>
+  <rect x="980" y="668" width="340" height="92" rx="14" class="box"/>
+  <text x="1012" y="707" class="s" font-size="24" fill="#E9ECEA">Sensitive fields encrypted</text>
+  <text x="1012" y="740" class="s sub">searched by a hashed index</text>
+
+  <!-- Delivery -->
+  <rect x="80" y="668" width="790" height="92" rx="14" class="box"/>
+  <text x="112" y="707" class="m lab">DELIVERY</text>
+  <text x="112" y="742" class="s" font-size="26" fill="#E9ECEA">Docker containers · CI/CD pipeline · AWS</text>
+
+  <text x="80" y="840" class="m" font-size="18" fill="#6F767D">Client systems and internal details stay confidential.</text>
+  </g>
+</svg>

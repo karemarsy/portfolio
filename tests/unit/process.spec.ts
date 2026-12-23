@@ -1,18 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { dashboard, phases } from "../../src/data/process";
+import { dashboard, phases, steps } from "../../src/data/process";
 
-test("the process has eight phases in order, each with its own key", () => {
-  expect(phases.map((p) => p.label)).toEqual([
-    "Understand the people",
-    "Design the experience",
-    "Model the data",
-    "Build the API",
-    "Secure it",
-    "Test it",
-    "Ship it",
-    "Run and improve",
+test("the laptop has eight screens in order, each with its own key", () => {
+  expect(phases.map((p) => p.key)).toEqual(["understand", "design", "data", "api", "security", "tests", "ship", "live"]);
+});
+
+test("the list groups the eight screens into four steps, two screens each", () => {
+  expect(steps.map((s) => s.label)).toEqual([
+    "Plan it with the people",
+    "Build the foundation",
+    "Secure and test it",
+    "Ship and improve",
   ]);
-  expect(new Set(phases.map((p) => p.key)).size).toBe(8);
+  expect(steps.flatMap((s) => s.phases)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  for (const s of steps) expect(s.phases).toHaveLength(2);
 });
 
 test("the dashboard figures add up", () => {

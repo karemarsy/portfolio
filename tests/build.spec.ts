@@ -26,12 +26,18 @@ test("the section introduces the process", async ({ page }) => {
   const s = page.locator("#build");
   await expect(s.getByRole("heading", { level: 2 })).toHaveText("From an idea to a live app.");
   await expect(s.getByText("How I build · idea → live")).toBeAttached();
-  await expect(s.locator("ol button")).toHaveCount(8);
+  await expect(s.locator("ol button")).toHaveCount(4);
 });
 
-test("phases advance with scroll", async ({ page }) => {
+test("steps advance with scroll", async ({ page }) => {
   await scrollBuild(page, 0.55);
-  await expect(current(page)).toContainText("Secure it", { timeout: 8000 });
+  await expect(current(page)).toContainText("Secure and test it", { timeout: 8000 });
+});
+
+test("the pinned scroll is about four screens long, not nine", async ({ page, isMobile }) => {
+  test.skip(isMobile, "measured on desktop");
+  const [h, vh] = await page.evaluate(() => [document.getElementById("build")!.offsetHeight, window.innerHeight]);
+  expect(h).toBeLessThanOrEqual(vh * 5.5);
 });
 
 test("run phase shows the live dashboard", async ({ page }) => {
@@ -43,7 +49,7 @@ test("run phase shows the live dashboard", async ({ page }) => {
 test("keyboard reaches and drives the phases", async ({ page, isMobile }) => {
   test.skip(isMobile, "only the active phase is shown on a phone");
   await scrollBuild(page, 0);
-  const target = page.locator("#build ol button", { hasText: "Test it" });
+  const target = page.locator("#build ol button", { hasText: "Secure and test it" });
   for (let i = 0; i < 80; i++) {
     await page.keyboard.press("Tab");
     if (await target.evaluate((el) => el === document.activeElement)) break;
@@ -59,7 +65,7 @@ test("reduced motion: no pin, phases still switch", async ({ page, isMobile }) =
   await page.reload();
   const h = await page.evaluate(() => [document.getElementById("build")!.offsetHeight, window.innerHeight]);
   expect(h[0]).toBeLessThan(h[1] * 3);
-  await page.locator("#build ol button", { hasText: "Ship it" }).click();
+  await page.locator("#build ol button", { hasText: "Ship and improve" }).click();
   await expect(page.locator("#build .pp-ship")).toBeVisible();
   await expect(page.locator("#build .pp-test")).toBeHidden();
 });
@@ -69,6 +75,6 @@ test("on a phone with reduced motion every phase can be read", async ({ page, is
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   const texts = page.locator("#build .phases .pd p");
-  await expect(texts).toHaveCount(8);
-  for (let i = 0; i < 8; i++) await expect(texts.nth(i)).toBeVisible();
+  await expect(texts).toHaveCount(4);
+  for (let i = 0; i < 4; i++) await expect(texts.nth(i)).toBeVisible();
 });

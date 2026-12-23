@@ -3,7 +3,7 @@ export function Tags({ items }: { items: string[] }) {
   return (
     <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
       {items.map((tag) => (
-        <li key={tag} className="rounded-full border border-line px-3 py-1 text-[13px] font-medium leading-none">
+        <li key={tag} className="rounded-full border border-line px-3 py-1 text-[13px] font-normal leading-none">
           {tag}
         </li>
       ))}

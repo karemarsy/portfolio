@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Laptop } from "@/components/laptop/Laptop";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { phases } from "@/data/process";
+import { phases, stepOf, steps } from "@/data/process";
 import { site } from "@/data/site";
 import { setMarkerLabel } from "@/lib/motion/marker";
 import { prefersReducedMotion } from "@/lib/motion/reduced";
@@ -23,8 +23,6 @@ import { Ship } from "./panels/Ship";
 import { Tests } from "./panels/Tests";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const MARKER = ["Understand", "Design", "Data", "API", "Security", "Tests", "Ship", "Live"];
 
 /** Phase k starts at S(k) on the timeline; the last one ends at END. */
 const S = (k: number) => 0.8 + k * 1.2;
@@ -68,7 +66,7 @@ export function ProcessScene() {
         if (k === last) return;
         last = k;
         setCur(k);
-        setMarkerLabel(`Process · ${MARKER[k]}`);
+        setMarkerLabel(`Process · ${steps[stepOf(k)].marker}`);
       }
 
       const follow = () => {
@@ -340,7 +338,7 @@ export function ProcessScene() {
       if (reduced) {
         // no scroll scene: the laptop sits still and the list steps through the phases
         tl.time(jumpTime(0));
-        jump.current = (k) => void tl.time(jumpTime(k));
+        jump.current = (k) => void tl.time(jumpTime(steps[k].phases[0]));
         return;
       }
 
@@ -361,9 +359,9 @@ export function ProcessScene() {
           follow(); // ScrollTrigger may have moved the timeline silently, without onUpdate
         },
       });
-      // the list on the left is also a way in: scroll to the moment a phase is complete
+      // the list on the left is also a way in: scroll to the moment the step's first screen is complete
       jump.current = (k) => {
-        const y = trig.start + (jumpTime(k) / tl.duration()) * (trig.end - trig.start);
+        const y = trig.start + (jumpTime(steps[k].phases[0]) / tl.duration()) * (trig.end - trig.start);
         const lenis = getLenis();
         if (lenis) lenis.scrollTo(y, { duration: 1.4 });
         else window.scrollTo({ top: y });
@@ -386,7 +384,7 @@ export function ProcessScene() {
           Follow one example project, a web platform with live dashboards for an operations team, through every step I
           take on real work.
         </p>
-        <PhaseList current={cur} onPick={(k) => jump.current(k)} />
+        <PhaseList current={stepOf(cur)} onPick={(k) => jump.current(k)} />
       </div>
 
       <div className="proc-stage" aria-hidden="true" data-cursor-off>

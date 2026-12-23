@@ -28,8 +28,8 @@ export function Hero() {
             ))}
           </h1>
           <p className="hero-lede">
-            I build <strong>software people trust with their money</strong>: fintech and enterprise systems for financial and
-            public-sector clients, built end to end. Ten years in, now at ADFinance.
+            I build <strong>fintech and enterprise systems</strong>, from the database to the interface, for financial
+            institutions and public-sector clients. Building software since 2016, now at ADFinance.
           </p>
           <div className="hero-actions">
             <a className="btn" href="#contact" data-magnetic>
