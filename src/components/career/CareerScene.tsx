@@ -76,6 +76,13 @@ export function CareerScene() {
       const fit = () =>
         Math.min((window.innerWidth * 0.92) / laptop.offsetWidth, (window.innerHeight - 150) / ((laptop.offsetWidth / 16) * 10.3));
       const hinge = (y: number) => y - (window.innerHeight / 2 + laptop.offsetHeight / 2);
+      // The open laptop hangs just under the nav. When the screen's width is what limits it (a phone),
+      // it is much shorter than the view, so centre it on the screen (the nav hides here) instead of leaving a gap below.
+      const openY = () => {
+        const h = laptop.offsetHeight * fit();
+        const byWidth = (window.innerWidth * 0.92) / laptop.offsetWidth < (window.innerHeight - 150) / ((laptop.offsetWidth / 16) * 10.3);
+        return hinge(byWidth ? Math.max(76 + h, (window.innerHeight + h) / 2) : 76 + h);
+      };
       const parkX: Record<ChapterId, () => number> = {
         octan: () => -screen.offsetWidth * 0.335,
         freelance: () => screen.offsetWidth * 0.335,
@@ -196,7 +203,7 @@ export function CareerScene() {
 
       if (reduced) {
         const place = () => {
-          gsap.set(zoomEl, { scale: fit(), y: hinge(76 + laptop.offsetHeight * fit()) });
+          gsap.set(zoomEl, { scale: fit(), y: openY() });
           wins.forEach((w) => gsap.set(w, { autoAlpha: 1, x: parkX[w.dataset.chapter as ChapterId](), y: 14, scale: 0.5 }));
         };
         place();
@@ -225,7 +232,7 @@ export function CareerScene() {
         .to(head, { autoAlpha: 0, duration: 0.4 }, 0.85)
         // 2 · it comes closer until the screen fills the view
         .to(laptop, { rotationX: 0, duration: 0.9 }, 1.1)
-        .to(zoomEl, { scale: () => fit(), y: () => hinge(76 + laptop.offsetHeight * fit()), duration: 0.9 }, 1.1)
+        .to(zoomEl, { scale: () => fit(), y: openY, duration: 0.9 }, 1.1)
         .to(lid, { rotationX: 0, duration: 0.9 }, 1.1)
         // 3 · Octan: the long chapter, years tick by and the projects pile up
         .fromTo(tline, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.9)

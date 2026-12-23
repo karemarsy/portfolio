@@ -96,6 +96,19 @@ test("on a phone each chapter window fits between the menu bar and the time bar"
   }
 });
 
+test("on a phone the open laptop sits in the middle of the screen, not at the top", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "a phone layout: on a wide screen the laptop fills the height");
+  for (const f of [0.3, 0.6]) {
+    await scrollCareer(page, f);
+    await page.waitForTimeout(1500); // let the scrubbed scene catch up
+    const r = await page.evaluate(() => {
+      const box = document.querySelector("#career .lap-zoom")!.getBoundingClientRect();
+      return { above: box.top, below: window.innerHeight - box.bottom, vh: window.innerHeight };
+    });
+    expect(Math.abs(r.below - r.above), `space above ${r.above}, below ${r.below} at ${f}`).toBeLessThan(r.vh * 0.1);
+  }
+});
+
 test("dock apps show a focus ring when reached by keyboard", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard pass on desktop");
   const first = page.locator("#career .dapp").first();
