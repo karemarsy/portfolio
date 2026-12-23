@@ -2073,3 +2073,124 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------
+   Experience: the full roles, as plain text under the career laptop
+   ------------------------------------------------------------------ */
+@layer components {
+  .xp-intro {
+    max-width: 60ch;
+    margin-bottom: 32px;
+    color: var(--on-dark-muted);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .xp-list {
+    border-top: 1px solid var(--line-dark);
+  }
+  .xp-list > li {
+    border-bottom: 1px solid var(--line-dark);
+  }
+  .xp-list summary {
+    display: grid;
+    grid-template-columns: 190px 1fr 20px;
+    gap: 24px;
+    align-items: baseline;
+    padding: 22px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .xp-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .xp-list summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .xp-years {
+    font: 400 13px/1.4 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--on-dark-muted);
+  }
+  .xp-co b {
+    display: block;
+    font: 600 clamp(20px, 1.8vw, 26px) / 1.2 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--on-dark);
+  }
+  .xp-co span {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--on-dark-muted);
+  }
+  .xp-toggle {
+    position: relative;
+    align-self: center;
+    width: 14px;
+    height: 14px;
+  }
+  .xp-toggle::before,
+  .xp-toggle::after {
+    content: "";
+    position: absolute;
+    background: var(--accent);
+  }
+  .xp-toggle::before {
+    left: 0;
+    right: 0;
+    top: 6px;
+    height: 2px;
+  }
+  .xp-toggle::after {
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    width: 2px;
+  }
+  .xp-list details[open] .xp-toggle::after {
+    display: none;
+  }
+  .xp-body {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 14px 24px;
+    padding-bottom: 28px;
+  }
+  .xp-body > * {
+    grid-column: 2;
+  }
+  .xp-body p {
+    max-width: 62ch;
+    line-height: 1.65;
+    color: var(--on-dark-muted);
+  }
+  .xp-body ul {
+    display: grid;
+    gap: 10px;
+    max-width: 70ch;
+    padding-left: 18px;
+    list-style: disc;
+    line-height: 1.6;
+    color: var(--on-dark);
+  }
+  .xp-body li::marker {
+    color: var(--accent);
+  }
+  @media (max-width: 860px) {
+    .xp-list summary {
+      grid-template-columns: 1fr 20px;
+      gap: 6px 16px;
+    }
+    .xp-years {
+      grid-column: 1 / -1;
+    }
+    .xp-body {
+      display: block;
+    }
+    .xp-body ul {
+      margin-top: 14px;
+    }
+  }
+}

@@ -1,3 +1,8 @@
+import { workGroups } from "./projects";
+
+/** How many Octan Group client projects the site shows, so the count in the copy never drifts. */
+export const octanShown = workGroups.find((g) => g.title.includes("Octan"))?.projects.length ?? 0;
+
 export type Role = {
   id: string;
   years: string;
@@ -38,8 +43,8 @@ export const roles: Role[] = [
       "I built websites and web applications for clients and for my own products with React, Next.js, Node.js and Tailwind CSS, and deepened my backend skills with NestJS, PostgreSQL, Docker and authentication.",
     bullets: [
       "Jukar, a website for a non-profit in Rwanda that helps children stay in school",
-      "Personal Finance Assistant, a private budgeting app",
-      "Glowell, an online shop for supplements and skincare",
+      "Personal Finance Assistant, an offline-first Android budgeting app (a personal project)",
+      "Glowell, an online shop for supplements and skincare, with MTN MoMo and cash-on-delivery checkout",
     ],
   },
   {
@@ -50,8 +55,9 @@ export const roles: Role[] = [
     summary:
       "I co-founded the company and led its frontend team for nine years, working directly with international clients to turn business requirements into technical plans and delivery schedules.",
     bullets: [
-      "Delivered more than 20 web applications and e-commerce sites for clients in Europe and Africa, including Rock Tech Lithium, Dacade, KLH Massschuhe and Ried Berlin",
+      `Led frontend development for more than 20 web applications and online shops for clients in Europe and Africa; ${octanShown} of them are in the project index, including Rock Tech Lithium, Dacade, KLH Massschuhe and Ried Berlin`,
       "Set frontend standards, ran code reviews and mentored junior developers",
+      "Worked with backend engineers to integrate REST APIs and ship production-ready applications",
       "Took part in company strategy and planning",
       "Stack: React, Next.js, Vue.js, TypeScript, Shopify and Tailwind CSS",
     ],

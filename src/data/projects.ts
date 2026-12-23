@@ -23,7 +23,7 @@ export type FeatureCard = {
   chips: [CardChip, CardChip];
 };
 
-/** The story on a featured project's own page. `draft` stays true until Arsene has checked it. */
+/** The story on a featured project's own page. Set `draft` while a story is being revised. */
 export type CaseStudy = {
   /** The fact row under the title. "Work" says whether it is professional, client or personal work. */
   facts: { label: string; value: string }[];

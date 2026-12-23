@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Chapter } from "@/data/career";
+import { OCTAN_PROJECTS_SHOWN, type Chapter } from "@/data/career";
 
 const TILE = ["#2f5d50", "#f2994a", "#93abff", "#c9b98f", "#6fd0b8"];
 const JOBS = [
@@ -32,8 +32,8 @@ function Body({ chapter }: { chapter: Chapter }) {
             ))}
           </div>
           <p>
-            <b className="cnt">20+</b> web apps and online shops for clients in Europe and Africa, built with the company I
-            co-founded. {chapter.summary}
+            <b className="cnt">20+</b> web apps and online shops for clients in Europe and Africa, {OCTAN_PROJECTS_SHOWN} of them in the
+            project index. {chapter.summary}
           </p>
         </>
       );

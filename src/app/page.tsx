@@ -4,6 +4,7 @@ import { ScrollMarker } from "@/components/effects/ScrollMarker";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
 import { Career } from "@/components/sections/Career";
 import { Hero } from "@/components/sections/Hero";
 import { HowIBuild } from "@/components/sections/HowIBuild";
@@ -39,6 +40,7 @@ export default function Home() {
         <Hero />
         <SelectedWork />
         <Career />
+        <Experience />
         <About />
         <HowIBuild />
         <Contact />

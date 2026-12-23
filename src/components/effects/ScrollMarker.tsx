@@ -5,11 +5,11 @@ import gsap from "gsap";
 import { subscribeMarker } from "@/lib/motion/marker";
 import { prefersReducedMotion } from "@/lib/motion/reduced";
 
-const SECTIONS = ["work", "career", "about", "build", "contact"] as const;
+const SECTIONS = ["work", "career", "experience", "about", "build", "contact"] as const;
 type Section = (typeof SECTIONS)[number];
 
 /** Labels for the plain sections; the career and process scenes report their own moments. */
-const PLAIN: Partial<Record<Section, string>> = { work: "Work", about: "About", contact: "Contact" };
+const PLAIN: Partial<Record<Section, string>> = { work: "Work", experience: "Experience", about: "About", contact: "Contact" };
 const isCareer = (label: string) => /^(Career|Window) · |^All of it$/.test(label);
 const isProcess = (label: string) => label.startsWith("Process · ");
 

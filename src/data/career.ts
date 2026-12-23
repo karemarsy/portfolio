@@ -17,6 +17,12 @@ export type Chapter = {
   label: string;
 };
 
+/**
+ * How many Octan Group projects the project index shows. A constant, so the window (a client
+ * component) need not ship the project data; a unit test keeps it equal to the real count.
+ */
+export const OCTAN_PROJECTS_SHOWN = 11;
+
 /** The three chapters, in the order their windows open. */
 export const chapters: Chapter[] = [
   {

@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Laptop } from "@/components/laptop/Laptop";
 import { LocalTime } from "@/components/ui/LocalTime";
-import { chapters, type ChapterId } from "@/data/career";
+import { chapters, OCTAN_PROJECTS_SHOWN, type ChapterId } from "@/data/career";
 import { site } from "@/data/site";
 import { yearAt } from "@/lib/career";
 import { setMarkerLabel } from "@/lib/motion/marker";
@@ -98,7 +98,8 @@ export function CareerScene() {
           yr.textContent = String(oy);
           cal.forEach((c) => c.classList.toggle("on", Number(c.dataset.y) <= oy));
         }
-        const n = Math.round(Math.min(1, Math.max(0, (t - 2.3) / 2.2)) * 20);
+        // counts up from the projects the index shows to the 20+ built, so it never reads below what is listed
+        const n = Math.round(OCTAN_PROJECTS_SHOWN + Math.min(1, Math.max(0, (t - 2.3) / 2.2)) * (20 - OCTAN_PROJECTS_SHOWN));
         if (n !== lastN) {
           lastN = n;
           cnt.textContent = n === 20 ? "20+" : String(n);
