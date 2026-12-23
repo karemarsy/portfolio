@@ -99,8 +99,8 @@ export const workGroups: WorkGroup[] = [
         tags: ["React", "Next.js", "NestJS", "Prisma", "PostgreSQL", "Keycloak", "Docker", "AWS"],
         tone: "basalt",
         image: {
-          src: "/images/work/adfinance-stack.svg",
-          alt: "Diagram of the public stack I work in: a Next.js web app calls a NestJS API backed by PostgreSQL, Keycloak handles sign-in and roles, sensitive fields are encrypted, and Docker and CI/CD deliver it to AWS",
+          src: "/images/work/adfinance.png",
+          alt: "The adfinance.co home page: core banking for Africa’s growth, built around the ADBanking Quantum core ledger",
           width: 1400,
           height: 906,
         },

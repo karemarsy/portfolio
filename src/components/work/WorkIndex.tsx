@@ -24,10 +24,12 @@ type Props = {
   title?: string;
   /** Heading level of the title: h3 under the home page's section heading, h2 under a page's h1. */
   as?: "h2" | "h3";
+  /** Count the rows as "N more projects" (under featured work) or as the plain total (a page that lists them all). */
+  more?: boolean;
 };
 
 /** A compact list of projects. With a mouse, the hovered row's screenshot follows the cursor. */
-export function WorkIndex({ entries, start = 1, onOpen, title = "Index", as: Heading = "h3" }: Props) {
+export function WorkIndex({ entries, start = 1, onOpen, title = "Index", as: Heading = "h3", more = true }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const previewImg = useRef<HTMLImageElement>(null);
@@ -90,7 +92,7 @@ export function WorkIndex({ entries, start = 1, onOpen, title = "Index", as: Hea
   return (
     <div className="index" id="index" ref={root} data-cursor-off>
       <Heading className="index-title">
-        {title} <small>{entries.length} more projects</small>
+        {title} <small>{entries.length} {more ? "more projects" : "projects"}</small>
       </Heading>
       <ol className="rows">
         {entries.map(({ project, group }, i) => {

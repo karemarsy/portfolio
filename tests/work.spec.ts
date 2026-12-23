@@ -42,6 +42,13 @@ test("index titles keep the row colour (the process panels' code colours stay in
   expect(titleColor).toBe(rowColor);
 });
 
+test("the Index count says 'more' on the home page and the plain total on the projects page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#work .index-title small")).toHaveText("11 more projects");
+  await page.goto("/projects");
+  await expect(page.locator("main .index-title small")).toHaveText("15 projects");
+});
+
 test("the projects page headings go down one level at a time", async ({ page }) => {
   await page.goto("/projects");
   const levels = await page.evaluate(() =>

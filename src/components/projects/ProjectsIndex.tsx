@@ -18,7 +18,7 @@ export function ProjectsIndex({ entries }: { entries: ProjectEntry[] }) {
 
   return (
     <>
-      <WorkIndex entries={entries} onOpen={setOpen} title="All projects" as="h2" />
+      <WorkIndex entries={entries} onOpen={setOpen} title="All projects" as="h2" more={false} />
       <ProjectOverlay entry={entries.find((e) => e.project.slug === open) ?? null} onClose={() => setOpen(null)} />
     </>
   );

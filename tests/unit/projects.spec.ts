@@ -55,8 +55,11 @@ test("no project states the unsourced 40–60% figure", () => {
   expect(JSON.stringify(workGroups)).not.toMatch(/40[–-]60/);
 });
 
-test("the ADFinance card shows my own visual, not the company's marketing homepage", () => {
-  expect(projectBySlug("adfinance")?.image?.src).not.toBe("/images/work/adfinance.png");
+test("the ADFinance card shows the public adfinance.co home page, described as the company's site", () => {
+  // the stack diagram was unreadable on a phone; the owner chose the public home page instead (2026-12-23)
+  const image = projectBySlug("adfinance")?.image;
+  expect(image?.src).toBe("/images/work/adfinance.png");
+  expect(image?.alt).toMatch(/adfinance\.co/i);
 });
 
 test("no project links to a site that is gone or now belongs to someone else", () => {
