@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { primeTransforms } from "@/lib/motion/prime";
 import { prefersReducedMotion } from "@/lib/motion/reduced";
 import { clamp } from "@/lib/utils";
 
@@ -17,28 +18,34 @@ const MAGNET_MAX_Y = 6;
 function entrances() {
   const ctx = gsap.context(() => {
     const rise = { y: 50, opacity: 0, duration: 1.1, stagger: 0.1, ease: "power3.out" };
-    gsap.utils.toArray<HTMLElement>(".sec-head, #about .wrap, .proc-side, #contact .wrap").forEach((el) => {
-      const lines = el.querySelectorAll(".depth, h2:not(.ct-h), .proc-lede, .sec-head p");
-      if (lines.length) gsap.from(lines, { ...rise, scrollTrigger: { trigger: el, start: "top 82%" } });
+    const heads = gsap.utils
+      .toArray<HTMLElement>(".sec-head, #about .wrap, .proc-side, #contact .wrap")
+      .map((el) => [el, el.querySelectorAll(".depth, h2:not(.ct-h), .proc-lede, .sec-head p")] as const);
+    // Read every target before the first tween writes its starting position, and measure the
+    // triggers only after all the writes: one layout of the page instead of one per entrance.
+    primeTransforms([
+      ...heads.flatMap(([, lines]) => [...lines]),
+      ...document.querySelectorAll("#index h3, #index .row, #build .phases li"),
+    ]);
+    const pending: [gsap.core.Tween, ScrollTrigger.Vars][] = [];
+    const enter = (targets: gsap.TweenTarget, vars: gsap.TweenVars, when: ScrollTrigger.Vars) =>
+      pending.push([gsap.from(targets, { ...vars, paused: true }), when]);
+    heads.forEach(([el, lines]) => {
+      if (lines.length) enter(lines, rise, { trigger: el, start: "top 82%" });
     });
     if (document.getElementById("index"))
-      gsap.from("#index h3, #index .row", {
-        y: 24,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.04,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "#index", start: "top 80%" },
-      });
+      enter(
+        "#index h3, #index .row",
+        { y: 24, opacity: 0, duration: 0.7, stagger: 0.04, ease: "power3.out" },
+        { trigger: "#index", start: "top 80%" },
+      );
     if (document.getElementById("build"))
-      gsap.from("#build .phases li", {
-        x: -16,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.06,
-        ease: "power3.out",
-        scrollTrigger: { trigger: "#build", start: "top 70%" },
-      });
+      enter(
+        "#build .phases li",
+        { x: -16, opacity: 0, duration: 0.6, stagger: 0.06, ease: "power3.out" },
+        { trigger: "#build", start: "top 70%" },
+      );
+    pending.forEach(([animation, when]) => ScrollTrigger.create({ ...when, animation }));
   });
   return () => ctx.revert();
 }

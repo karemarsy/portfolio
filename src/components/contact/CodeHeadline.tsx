@@ -195,18 +195,30 @@ export function CodeHeadline() {
     });
     prog = trigger.progress;
 
-    build();
-    kick();
+    // Sampling the heading measures the page and reads pixels back: do it once the section is
+    // about a screen away, not while the page is still starting up at the top.
+    let built = false;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || built) return;
+        built = true;
+        near.disconnect();
+        build();
+        kick();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    near.observe(stage);
     let alive = true;
     document.fonts?.ready.then(() => {
-      if (!alive) return;
+      if (!alive || !built) return;
       build();
       kick();
     });
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     const onResize = () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(build, 200);
+      resizeTimer = setTimeout(() => built && build(), 200);
     };
     window.addEventListener("resize", onResize);
 
@@ -219,6 +231,7 @@ export function CodeHeadline() {
       stage.removeEventListener("pointerleave", onLeave);
       stage.removeEventListener("click", onClick);
       io.disconnect();
+      near.disconnect();
       trigger.kill();
       stage.classList.remove("is-live");
     };

@@ -61,3 +61,30 @@ test("scrolling through a plain section rarely forces layout from script", async
   expect(frames).toBeGreaterThan(30);
   expect(forced.length, `layouts forced from script over ${frames} frames`).toBeLessThan(frames / 5);
 });
+
+// Setting the page up should not make the browser lay it out again and again from script: each
+// forced layout of this long page costs tens of milliseconds on a phone, and a task that forces
+// dozens in a row (reading a style right after writing one, element after element) freezes it.
+test("no task forces layout over and over while the home page sets up", async ({ page, browser }, info) => {
+  await browser.startTracing(page, {
+    path: info.outputPath("load-trace.json"),
+    categories: [
+      "devtools.timeline",
+      "disabled-by-default-devtools.timeline",
+      "disabled-by-default-devtools.timeline.stack",
+    ],
+  });
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  // the hero portrait, the fonts and the scenes further down finish setting up after load
+  await page.waitForTimeout(3000);
+  type Ev = { name: string; ts: number; dur?: number; tid: number; args?: { beginData?: { stackTrace?: { url: string }[] } } };
+  const ev = (JSON.parse((await browser.stopTracing()).toString()) as { traceEvents: Ev[] }).traceEvents;
+  const forced = ev.filter((e) => e.name === "Layout" && e.dur && e.args?.beginData?.stackTrace?.some((f) => f.url));
+  const perTask = ev
+    .filter((t) => t.name === "RunTask" && t.dur)
+    .map((t) => forced.filter((e) => e.tid === t.tid && e.ts >= t.ts && e.ts <= t.ts + t.dur!).length)
+    .filter((n) => n > 0)
+    .sort((x, y) => y - x);
+  expect(perTask[0] ?? 0, `forced layouts per task, most first: ${perTask.slice(0, 8).join(", ")}`).toBeLessThan(20);
+});
