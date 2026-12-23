@@ -2194,3 +2194,21 @@
     }
   }
 }
+
+/* ------------------------------------------------------------------
+   Long in-page jumps fade through this cover (see SmoothScroll)
+   ------------------------------------------------------------------ */
+@layer components {
+  .jump-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #15181a;
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* sections take focus after a jump so keyboard users continue from there; no ring around them */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+}

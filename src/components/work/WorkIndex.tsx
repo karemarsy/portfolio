@@ -41,13 +41,46 @@ export function WorkIndex({ entries, start = 1, onOpen, title = "Index" }: Props
         px(e.clientX + 200);
         py(e.clientY);
       });
+      // A wheel or trackpad scroll moves the list away without moving the pointer: the browser then
+      // sends no pointerleave, and may send a late pointerenter for a row that is already gone.
+      // So the pointer's real position decides, checked every frame while the preview is up.
+      let lx = -1;
+      let ly = -1;
+      const track = (e: PointerEvent) => {
+        lx = e.clientX;
+        ly = e.clientY;
+      };
+      const over = (el: Element) => {
+        const under = lx < 0 ? null : document.elementFromPoint(lx, ly);
+        return !!under && el.contains(under);
+      };
+      let shown = false;
+      const watch = () => {
+        if (!over(list)) hide();
+      };
+      const hide = () => {
+        if (!shown) return;
+        shown = false;
+        gsap.ticker.remove(watch);
+        gsap.to(box, { opacity: 0, scale: 0.85, duration: 0.3, overwrite: "auto" });
+      };
       list.querySelectorAll<HTMLElement>("[data-img]").forEach((row) =>
-        row.addEventListener("pointerenter", () => {
+        row.addEventListener("pointerenter", (e) => {
+          lx = e.clientX;
+          ly = e.clientY;
+          if (!over(row)) return;
           previewImg.current!.src = row.dataset.img!;
-          gsap.to(box, { opacity: 1, scale: 1, rotation: (Math.random() - 0.5) * 6, duration: 0.4 });
+          if (!shown) gsap.ticker.add(watch);
+          shown = true;
+          gsap.to(box, { opacity: 1, scale: 1, rotation: (Math.random() - 0.5) * 6, duration: 0.4, overwrite: "auto" });
         }),
       );
-      list.addEventListener("pointerleave", () => gsap.to(box, { opacity: 0, scale: 0.85, duration: 0.3 }));
+      list.addEventListener("pointerleave", hide);
+      window.addEventListener("pointermove", track, { passive: true });
+      return () => {
+        window.removeEventListener("pointermove", track);
+        gsap.ticker.remove(watch);
+      };
     },
     { scope: root },
   );

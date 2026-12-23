@@ -61,3 +61,63 @@ test("a scene set up while already scrolled into it shows the right moment", asy
     await check();
   }
 });
+
+test("the Index preview hides when the page scrolls away under a still pointer", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the preview needs a mouse");
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  await page.waitForTimeout(1200);
+  const row = page.locator("#index .row").first();
+  await row.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  await row.hover();
+  const opacity = () => page.locator("#index .preview").evaluate((e) => Number(getComputedStyle(e).opacity));
+  await expect.poll(opacity).toBeGreaterThan(0.5);
+  // a wheel or trackpad scroll moves the page without moving the pointer, so no pointerleave fires;
+  // steady mid-speed steps are the pattern that left it stuck (the browser's late pointerenter wins)
+  for (let i = 0; i < 40; i++) {
+    await page.mouse.wheel(0, 150);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForTimeout(1500);
+  const indexBottom = await page.evaluate(() => document.getElementById("index")!.getBoundingClientRect().bottom);
+  expect(indexBottom).toBeLessThan(0);
+  expect(await opacity()).toBeLessThan(0.05);
+});
+
+test("a long jump to Contact fades out, moves behind the cover and fades back in", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the hero button is the same on phones; measured once");
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    const w = window as unknown as { seen: number[] };
+    w.seen = [];
+    const rec = () => {
+      const c = document.querySelector(".jump-curtain");
+      w.seen.push(window.scrollY);
+      (w as unknown as { cover: number[] }).cover ??= [];
+      (w as unknown as { cover: number[] }).cover.push(c ? Number(getComputedStyle(c).opacity) : 0);
+      requestAnimationFrame(rec);
+    };
+    rec();
+  });
+  await page.locator(".hero-actions a", { hasText: "Start a conversation" }).click();
+  await expect(page.locator("#contact h2")).toBeInViewport({ timeout: 4000 });
+  const passed = await page.evaluate(() => {
+    const c = document.getElementById("career")!;
+    const lo = c.offsetTop + innerHeight;
+    const hi = c.offsetTop + c.offsetHeight - 2 * innerHeight;
+    return (window as unknown as { seen: number[] }).seen.filter((y) => y > lo && y < hi).length;
+  });
+  expect(passed).toBe(0);
+  // the frame where the page moved was covered, and the cover is gone at the end
+  const moved = await page.evaluate(() => {
+    const w = window as unknown as { seen: number[]; cover: number[] };
+    const i = w.seen.findIndex((y) => y > 0);
+    return { at: w.cover[i], end: w.cover[w.cover.length - 1] };
+  });
+  expect(moved.at).toBeGreaterThan(0.95);
+  await expect.poll(() => page.evaluate(() => Number(getComputedStyle(document.querySelector(".jump-curtain")!).opacity))).toBe(0);
+  await expect(page).toHaveURL(/#contact$/);
+});
