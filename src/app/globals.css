@@ -1778,6 +1778,9 @@
   .row .t{font:600 22px/1.15 var(--font-display);letter-spacing: -0.015em}
   .row .k,.row .y{color:var(--on-dark-muted);font-size:15px}
   .row:hover{color:var(--accent);padding-left:14px}
+  /* on a phone the kind and group columns are hidden: the title takes their room (the grid above would squeeze it to ~100px),
+     and the count goes under "All projects" when the two don't fit on one line */
+  @media (max-width:860px){.row{grid-template-columns:40px 1fr 40px}.row .arrow{justify-self:end}.index .index-title{flex-wrap:wrap;gap:6px 16px}}
   .preview{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);box-shadow:0 30px 80px rgba(0,0,0,.5)}
   .preview img{width:100%;height:100%;object-fit:cover}
   

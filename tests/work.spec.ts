@@ -49,6 +49,36 @@ test("the Index count says 'more' on the home page and the plain total on the pr
   await expect(page.locator("main .index-title small")).toHaveText("15 projects");
 });
 
+test("on a phone the projects page titles use the row's width, not a narrow column", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout");
+  for (const width of [375, 412]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/projects");
+    const rows = await page.locator("main .row").evaluateAll((rs) =>
+      rs.map((r) => {
+        const t = r.querySelector(".t")!;
+        const box = r.getBoundingClientRect();
+        return {
+          title: t.textContent,
+          lines: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)),
+          arrowGap: box.right - r.querySelector(".arrow")!.getBoundingClientRect().right,
+        };
+      }),
+    );
+    for (const r of rows) {
+      expect(r.lines, `${r.title} at ${width}px`).toBeLessThanOrEqual(2);
+      expect(r.arrowGap, `${r.title} arrow at ${width}px`).toBeLessThan(30);
+    }
+    // the heading's own words stay on one line; the count may go under it
+    const headingLines = await page.locator("main .index-title").evaluate((h) => {
+      const range = document.createRange();
+      range.selectNodeContents(h.firstChild!);
+      return range.getClientRects().length;
+    });
+    expect(headingLines, `"All projects" at ${width}px`).toBe(1);
+  }
+});
+
 test("the projects page headings go down one level at a time", async ({ page }) => {
   await page.goto("/projects");
   const levels = await page.evaluate(() =>
